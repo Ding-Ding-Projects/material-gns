@@ -7,3 +7,4 @@ Status: design complete (62 artboards on 9 pages), implementation not started. S
 - `design/` holds the design canvas source: 62 artboards (`*.dc.html`) and `canvas.json` (pages per category, sticky notes).
 - `design/generator/` holds the Python scripts that produced the artboards. Run `python3 build.py` from that folder to regenerate them into `design/`.
 - Live design canvas: https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
+- Project site: https://ding-ding-projects.github.io/material-gns/ (GitHub Pages) and https://material-gns.pages.dev/ (Cloudflare Pages)
