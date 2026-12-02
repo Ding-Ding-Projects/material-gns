@@ -62,3 +62,6 @@ footer{text-align:center;color:var(--m);padding:40px 20px}
 :root[data-motion=off] *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 @media(max-width:640px){.tabstrip.vert{width:44px}.tabstrip.vert~main{margin-left:44px}}
+
+::view-transition-old(root){animation:vtout .25s both}::view-transition-new(root){animation:vtin .35s both}@keyframes vtout{to{opacity:0;transform:scale(.985)}}@keyframes vtin{from{opacity:0;transform:scale(1.015)}}
+.card{background-image:linear-gradient(160deg,color-mix(in srgb,var(--a) 7%,transparent),transparent 55%)}.btn{box-shadow:0 6px 18px color-mix(in srgb,var(--a) 28%,transparent)}.tab{backdrop-filter:blur(6px)}
