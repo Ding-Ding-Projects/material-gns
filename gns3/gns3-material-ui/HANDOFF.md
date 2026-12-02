@@ -1,11 +1,10 @@
 # Handoff: implement the GNS3 Material UI
 
-Audience: the next agent implementing this design. The design now covers 20 screens; the app is not started.
+Audience: the next agent implementing this design. The design now covers 60 artboards on 9 canvas pages; the app is not started.
 
 ## What exists
 - Design canvas (editable): https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
-- Design source in `design/`: 20 Design Component files plus `canvas.json`. Read them as the visual spec; markup, spacing, type sizes and colours are exact. `design/generator/` regenerates them from Python helpers (`lib.py` has the shared tokens, icons and components).
-- Artboards: Main (Workspace), Projects, Library, NodeProps, Console, Infra (snapshots and servers), Regex, Animation, Welcome, Setup, Settings, InstallOk, InstallFail, Updates, Deploy, Instances, Minecraft, MobileWorkspace, MobileProjects, MobileDeploy.
+- Design source in `design/`: 60 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p6` hold the screens).
 - Upstream sources, shallow snapshots, in sibling folders of `gns3/` (see `../SOURCES.md` for commits). `gns3-server` is the backend this app talks to.
 
 ## Decisions already made
@@ -38,8 +37,8 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 - Unfinished work stays visibly unfinished in the app and in ROADMAP.
 
 ## Not done yet
-- Remaining dialogs, mobile frames, docs site and web login page designs. See ROADMAP.
 - No code, no build scripts, no CI.
+- The design has not been visually reviewed by a person; some spacing and overflow fixes are likely. Fix in the generator and republish, or edit the canvas directly.
 
 ## Suggested first steps
 1. Scaffold Electron with a renderer using the tokens above as CSS variables; port `Main.dc.html` markup as the Workspace view.

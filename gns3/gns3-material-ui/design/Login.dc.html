@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hosted login</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;600;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.hv{transition:filter .2s,transform .2s}.hv:hover{filter:brightness(1.12);transform:translateY(-1px)}
+@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes ring{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{from{background-position:0 0}to{background-position:200px 0}}
+</style>
+</helmet>
+<div style="{{themeVars}};font-family:'Roboto Flex',system-ui,sans-serif;color:var(--on);background:radial-gradient(900px 500px at 8% -10%,var(--glowc),transparent 60%),radial-gradient(800px 500px at 100% 110%,var(--glow2),transparent 60%),var(--bg);min-height:900px;display:flex;flex-wrap:nowrap"><div style="flex:1;min-height:900px;display:flex;align-items:center;justify-content:center;padding:24px"><section style="border-radius:28px;background:var(--s1);border:1px solid var(--line);padding:32px;width:520px;max-width:100%;animation:rise .7s both"><div style="display:flex;flex-direction:column;gap:16px"><div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,var(--pri),var(--ter));color:var(--onpri);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px">G</div><div style="font-size:30px;font-weight:600">Sign in</div><div style="font-size:14px;color:var(--on2)">GNS3 Material, hosted at gns3-lab.example.net</div><label style="display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;border-radius:16px;border:1px solid var(--line);background:var(--s2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0"/></svg><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:var(--on2)">Username</span><span style="font-size:15px;overflow:hidden;text-overflow:ellipsis">Swiftie</span></span></label><label style="display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;border-radius:16px;border:1px solid var(--line);background:var(--s2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10a4 4 0 1 1-4-4 4 4 0 0 1 4 4zM13 12l8 8M17 16l-2 2M20 19l-2 2"/></svg><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:var(--on2)">Passkey or password</span><span style="font-size:15px;overflow:hidden;text-overflow:ellipsis">Use passkey</span></span></label><button class="hv" style="height:52px;padding:0 18px 0 14px;border-radius:26px;background:var(--pri);color:var(--onpri);border:0;font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10a4 4 0 1 1-4-4 4 4 0 0 1 4 4zM13 12l8 8M17 16l-2 2M20 19l-2 2"/></svg>Sign in</button><div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--tc);color:var(--ter)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg><span style="font-size:13px;flex:1">Tailscale is not signed in on this machine.</span><a href="LoginTailscale.dc.html" style="font-size:13px;font-weight:600;text-decoration:underline">Sign in to Tailscale</a></div></div></section></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6D8BFF","options":["#6D8BFF","#2DD4BF","#C084FC","#FB923C"],"section":"Theme"},"dark":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,'0')).join('')};
+    const dark=this.props.dark??true, ac=this.props.accent??'#6D8BFF';
+    const bg=dark?'#0B0E14':mix('#FFFFFF',ac,.04);
+    const T=dark?{bg,s1:mix(bg,ac,.07),s2:mix(bg,ac,.11),s3:mix(bg,ac,.17),on:'#E6EAF4',on2:'#AAB3C9',line:mix(bg,ac,.26),pri:mix(ac,'#ffffff',.42),onpri:'#0B0E14',pc:mix(ac,bg,.62),onpc:mix(ac,'#ffffff',.86),ter:'#2DD4BF',onter:'#06201C',tc:'#0F3A35',ok:'#6EE7A0',okc:'#12361F',warn:'#FBBF24',warnc:'#3D2E06',err:'#FF8A8A',errc:'#451A1A',dot:'#3A4358',glowc:mix(bg,ac,.28)+'88',glow2:'#2DD4BF22'}
+      :{bg,s1:mix('#FFFFFF',ac,.07),s2:mix('#FFFFFF',ac,.11),s3:mix('#FFFFFF',ac,.17),on:'#14172A',on2:'#464C66',line:mix('#FFFFFF',ac,.32),pri:mix(ac,'#000000',.25),onpri:'#FFFFFF',pc:mix(ac,'#FFFFFF',.78),onpc:mix(ac,'#000000',.62),ter:'#0F766E',onter:'#FFFFFF',tc:'#CCF3EE',ok:'#15803D',okc:'#D8F5E2',warn:'#8A5A00',warnc:'#FCEBC2',err:'#B3261E',errc:'#FBDAD7',dot:'#B7BFD3',glowc:mix('#FFFFFF',ac,.3)+'99',glow2:'#2DD4BF22'};
+    return {themeVars:Object.entries(T).map(([k,v])=>`--${k}:${v}`).join(';')};
+  }
+}
+</script>
+</body>
+</html>

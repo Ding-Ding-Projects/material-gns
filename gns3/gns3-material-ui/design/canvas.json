@@ -6,9 +6,47 @@
  },
  "title": "GNS3 Material redesign",
  "launch": {
-  "view": "canvas"
+  "view": "canvas",
+  "page": "core"
  },
- "pages": [],
+ "pages": [
+  {
+   "id": "core",
+   "name": "Core app"
+  },
+  {
+   "id": "dialogs",
+   "name": "Dialogs and wizards"
+  },
+  {
+   "id": "tools",
+   "name": "Tools"
+  },
+  {
+   "id": "setup",
+   "name": "Account and settings"
+  },
+  {
+   "id": "install",
+   "name": "Install and updates"
+  },
+  {
+   "id": "hosting",
+   "name": "Hosting"
+  },
+  {
+   "id": "play",
+   "name": "Play"
+  },
+  {
+   "id": "web",
+   "name": "Docs and web"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile"
+  }
+ ],
  "boards": {
   "Main.dc.html": {
    "x": 0,
@@ -16,6 +54,7 @@
    "w": 1440,
    "h": 900,
    "title": "Workspace",
+   "page": "core",
    "is_interactive": true,
    "expand": "fill"
   },
@@ -25,6 +64,7 @@
    "w": 1440,
    "h": 900,
    "title": "Projects",
+   "page": "core",
    "is_interactive": true,
    "expand": "fill"
   },
@@ -34,6 +74,7 @@
    "w": 1440,
    "h": 900,
    "title": "Library",
+   "page": "core",
    "is_interactive": true,
    "expand": "fill"
   },
@@ -43,6 +84,7 @@
    "w": 1440,
    "h": 900,
    "title": "Node properties",
+   "page": "core",
    "is_interactive": true,
    "expand": "fill"
   },
@@ -52,6 +94,7 @@
    "w": 1440,
    "h": 900,
    "title": "Console and capture",
+   "page": "core",
    "is_interactive": true,
    "expand": "fill"
   },
@@ -61,130 +104,528 @@
    "w": 1440,
    "h": 900,
    "title": "Snapshots and servers",
+   "page": "core",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Prefs.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Preferences",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ApplWiz3.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Add appliance",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ApplWiz4.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Add appliance",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Symbols.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Choose a symbol",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Export.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Export portable project",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "IdlePC.dc.html": {
+   "x": 0,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Idle-PC finder",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Filters.dc.html": {
+   "x": 1520,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Link filters",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NewTemplate.dc.html": {
+   "x": 3040,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "New template",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Doctor.dc.html": {
+   "x": 4560,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Diagnostics",
+   "page": "dialogs",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Capture.dc.html": {
+   "x": 6080,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Start capture",
+   "page": "dialogs",
    "is_interactive": true,
    "expand": "fill"
   },
   "Regex.dc.html": {
-   "x": 1520,
-   "y": 1420,
+   "x": 0,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Regex builder",
+   "page": "tools",
    "is_interactive": true,
    "expand": "fill"
   },
   "Animation.dc.html": {
-   "x": 3040,
-   "y": 1420,
+   "x": 1520,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Animation editor",
+   "page": "tools",
    "is_interactive": true,
    "expand": "fill"
   },
   "Welcome.dc.html": {
-   "x": 4560,
-   "y": 1420,
+   "x": 0,
+   "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "Welcome, first owner account",
+   "title": "Welcome",
+   "page": "setup",
    "is_interactive": true,
    "expand": "fill"
   },
   "Setup.dc.html": {
-   "x": 6080,
-   "y": 1420,
+   "x": 1520,
+   "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "First-run setup",
+   "title": "Setup",
+   "page": "setup",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SetupServer.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: First-run server",
+   "page": "setup",
    "is_interactive": true,
    "expand": "fill"
   },
   "Settings.dc.html": {
-   "x": 0,
-   "y": 2840,
+   "x": 4560,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Settings",
+   "page": "setup",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Login.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Hosted login",
+   "page": "setup",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "LoginTailscale.dc.html": {
+   "x": 0,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Tailscale login page",
+   "page": "setup",
    "is_interactive": true,
    "expand": "fill"
   },
   "InstallOk.dc.html": {
-   "x": 1520,
-   "y": 2840,
+   "x": 0,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Install success",
+   "page": "install",
    "is_interactive": true,
    "expand": "fill"
   },
   "InstallFail.dc.html": {
-   "x": 3040,
-   "y": 2840,
+   "x": 1520,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Install failure",
+   "page": "install",
    "is_interactive": true,
    "expand": "fill"
   },
   "Updates.dc.html": {
-   "x": 4560,
-   "y": 2840,
+   "x": 3040,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Updates and build",
+   "page": "install",
    "is_interactive": true,
    "expand": "fill"
   },
   "Deploy.dc.html": {
-   "x": 6080,
-   "y": 2840,
+   "x": 0,
+   "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "Deploy hub",
+   "title": "Deploy",
+   "page": "hosting",
    "is_interactive": true,
    "expand": "fill"
   },
   "Instances.dc.html": {
-   "x": 0,
-   "y": 4260,
+   "x": 1520,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Instance manager",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FlowDocker.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: Docker",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FlowVBox.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: VirtualBox",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FlowVMware.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: VMware",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FlowUSB.dc.html": {
+   "x": 0,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: USB drive",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FlowPi.dc.html": {
+   "x": 1520,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: Raspberry Pi",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FlowAWS.dc.html": {
+   "x": 3040,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: Amazon cloud",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "FlowAppliance.dc.html": {
+   "x": 4560,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Deployment app: Appliance image builder",
+   "page": "hosting",
    "is_interactive": true,
    "expand": "fill"
   },
   "Minecraft.dc.html": {
-   "x": 1520,
-   "y": 4260,
+   "x": 0,
+   "y": 0,
    "w": 1440,
    "h": 900,
    "title": "Server manager",
+   "page": "play",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Docs.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Docs site",
+   "page": "web",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "About.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "About homepage",
+   "page": "web",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DocsPDF.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Docs phone PDF page",
+   "page": "web",
    "is_interactive": true,
    "expand": "fill"
   },
   "MobileWorkspace.dc.html": {
-   "x": 3040,
-   "y": 4260,
+   "x": 0,
+   "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Mobile workspace",
+   "title": "Workspace mobile",
+   "page": "mobile",
    "is_interactive": true
   },
   "MobileProjects.dc.html": {
-   "x": 3510,
-   "y": 4260,
+   "x": 470,
+   "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Mobile projects",
+   "title": "Projects mobile",
+   "page": "mobile",
    "is_interactive": true
   },
   "MobileDeploy.dc.html": {
-   "x": 3980,
-   "y": 4260,
+   "x": 940,
+   "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Mobile deploy",
+   "title": "Deploy mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileLibrary.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Library mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileConsole.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Console mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileSettings.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Settings mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileRegex.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Regex builder mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileAnimation.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Animation editor mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileNodeProps.dc.html": {
+   "x": 0,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Node properties mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileInfra.dc.html": {
+   "x": 470,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Snapshots and servers mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileWelcome.dc.html": {
+   "x": 940,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Welcome mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileSetup.dc.html": {
+   "x": 1410,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Setup mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileUpdates.dc.html": {
+   "x": 1880,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Updates and build mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileInstances.dc.html": {
+   "x": 2350,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Instance manager mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileMinecraft.dc.html": {
+   "x": 2820,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Server manager mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileLogin.dc.html": {
+   "x": 3290,
+   "y": 1364,
+   "w": 390,
+   "h": 844,
+   "title": "Hosted login mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileInstallOk.dc.html": {
+   "x": 0,
+   "y": 2728,
+   "w": 390,
+   "h": 844,
+   "title": "Install success mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileInstallFail.dc.html": {
+   "x": 470,
+   "y": 2728,
+   "w": 390,
+   "h": 844,
+   "title": "Install failure mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileDocs.dc.html": {
+   "x": 940,
+   "y": 2728,
+   "w": 390,
+   "h": 844,
+   "title": "Docs mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileDialogs.dc.html": {
+   "x": 1410,
+   "y": 2728,
+   "w": 390,
+   "h": 844,
+   "title": "Dialogs mobile",
+   "page": "mobile",
    "is_interactive": true
   }
  },
@@ -195,70 +636,253 @@
   "NodeProps.dc.html",
   "Console.dc.html",
   "Infra.dc.html",
+  "Prefs.dc.html",
+  "ApplWiz3.dc.html",
+  "ApplWiz4.dc.html",
+  "Symbols.dc.html",
+  "Export.dc.html",
+  "IdlePC.dc.html",
+  "Filters.dc.html",
+  "NewTemplate.dc.html",
+  "Doctor.dc.html",
+  "Capture.dc.html",
   "Regex.dc.html",
   "Animation.dc.html",
   "Welcome.dc.html",
   "Setup.dc.html",
+  "SetupServer.dc.html",
   "Settings.dc.html",
+  "Login.dc.html",
+  "LoginTailscale.dc.html",
   "InstallOk.dc.html",
   "InstallFail.dc.html",
   "Updates.dc.html",
   "Deploy.dc.html",
   "Instances.dc.html",
+  "FlowDocker.dc.html",
+  "FlowVBox.dc.html",
+  "FlowVMware.dc.html",
+  "FlowUSB.dc.html",
+  "FlowPi.dc.html",
+  "FlowAWS.dc.html",
+  "FlowAppliance.dc.html",
   "Minecraft.dc.html",
+  "Docs.dc.html",
+  "About.dc.html",
+  "DocsPDF.dc.html",
   "MobileWorkspace.dc.html",
   "MobileProjects.dc.html",
-  "MobileDeploy.dc.html"
+  "MobileDeploy.dc.html",
+  "MobileLibrary.dc.html",
+  "MobileConsole.dc.html",
+  "MobileSettings.dc.html",
+  "MobileRegex.dc.html",
+  "MobileAnimation.dc.html",
+  "MobileNodeProps.dc.html",
+  "MobileInfra.dc.html",
+  "MobileWelcome.dc.html",
+  "MobileSetup.dc.html",
+  "MobileUpdates.dc.html",
+  "MobileInstances.dc.html",
+  "MobileMinecraft.dc.html",
+  "MobileLogin.dc.html",
+  "MobileInstallOk.dc.html",
+  "MobileInstallFail.dc.html",
+  "MobileDocs.dc.html",
+  "MobileDialogs.dc.html"
  ],
  "notes": {
-  "t0": {
+  "core_t0": {
    "x": 0,
    "y": -300,
-   "text": "Core app: workspace, projects, library, node dialog, console and capture",
+   "text": "Workspace, projects, library, node dialog, console and capture, snapshots and servers",
    "kind": "title1",
-   "maxW": 7520
+   "maxW": 7520,
+   "page": "core"
   },
-  "t1": {
+  "core_t1420": {
    "x": 0,
    "y": 1120,
-   "text": "Servers and snapshots, regex builder, animation editor, first-run",
+   "text": "Workspace, projects, library, node dialog, console and capture, snapshots and servers",
    "kind": "title1",
-   "maxW": 7520
+   "maxW": 1440,
+   "page": "core"
   },
-  "t2": {
+  "core_s": {
    "x": 0,
-   "y": 2540,
-   "text": "Settings, install takeovers, updates and build, deploy hub",
+   "y": -560,
+   "w": 560,
+   "text": "Docked panels follow dockview: drag the grip to move a tab group; the dashed drop panel marks a target. Theme tweaks (accent, dark or light) work on every screen.",
+   "fill": "teal",
+   "page": "core"
+  },
+  "dialogs_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Preferences, appliance wizard, symbols, export, idle-PC, filters, templates, diagnostics, capture",
    "kind": "title1",
-   "maxW": 7520
+   "maxW": 7520,
+   "page": "dialogs"
   },
-  "t3": {
+  "dialogs_t1420": {
    "x": 0,
-   "y": 3960,
-   "text": "Instance manager, server manager, mobile parity",
+   "y": 1120,
+   "text": "Preferences, appliance wizard, symbols, export, idle-PC, filters, templates, diagnostics, capture",
    "kind": "title1",
-   "maxW": 7520
+   "maxW": 7520,
+   "page": "dialogs"
   },
-  "s1": {
+  "dialogs_s": {
    "x": 0,
-   "y": -520,
-   "w": 520,
-   "text": "Theme tweaks on every screen: accent colour and dark or light. Sound effects have an off switch in the top bar and Settings.",
-   "fill": "teal"
+   "y": -560,
+   "w": 560,
+   "text": "Every dialog uses the same card, tab and action layout so the implementation can share one dialog component.",
+   "fill": "blue",
+   "page": "dialogs"
   },
-  "s2": {
-   "x": 600,
-   "y": -520,
-   "w": 520,
-   "text": "Docked panels follow dockview: drag the grip to move a tab group, the dashed drop panel shows a target.",
-   "fill": "blue"
+  "tools_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Regex builder and animation editor",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "tools"
   },
-  "s3": {
-   "x": 1200,
-   "y": -520,
-   "w": 520,
-   "text": "A regex builder button sits beside every search field and opens the full builder.",
-   "fill": "purple"
+  "tools_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "A regex builder button sits beside every search field and opens this screen. The animation editor drives every transition and takeover.",
+   "fill": "purple",
+   "page": "tools"
+  },
+  "setup_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "First account becomes owner, first-run setup, settings, hosted login",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "setup"
+  },
+  "setup_t1420": {
+   "x": 0,
+   "y": 1120,
+   "text": "First account becomes owner, first-run setup, settings, hosted login",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "setup"
+  },
+  "setup_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "Sound effects are off by default with a switch in the top bar and in Settings. The vocabulary JSON drop lives in first-run setup.",
+   "fill": "orange",
+   "page": "setup"
+  },
+  "install_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Install takeovers, updates and the build tool",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "install"
+  },
+  "install_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "Success and failure are full-screen takeovers with their own motion. Releases are normal releases and update the installed app.",
+   "fill": "green",
+   "page": "install"
+  },
+  "hosting_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Deploy hub, instance manager and every target flow",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "hosting"
+  },
+  "hosting_t1420": {
+   "x": 0,
+   "y": 1120,
+   "text": "Deploy hub, instance manager and every target flow",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "hosting"
+  },
+  "hosting_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "Each target ends with a hand-back: a link, or SSH with the key already added. The Amazon flow signs in through the AWS CLI.",
+   "fill": "teal",
+   "page": "hosting"
+  },
+  "play_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Minecraft server manager",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "play"
+  },
+  "play_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "Servers, console, players, backups and performance in one screen.",
+   "fill": "green",
+   "page": "play"
+  },
+  "web_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Docs site, About homepage and phone-size PDF",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "web"
+  },
+  "web_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "Public pages for the GitHub Pages site. Every docs site also ships a phone-size PDF.",
+   "fill": "pink",
+   "page": "web"
+  },
+  "mobile_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Phone frames for every screen",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "mobile"
+  },
+  "mobile_t1364": {
+   "x": 0,
+   "y": 1064,
+   "text": "Phone frames for every screen",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "mobile"
+  },
+  "mobile_t2728": {
+   "x": 0,
+   "y": 2428,
+   "text": "Phone frames for every screen",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "mobile"
+  },
+  "mobile_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "Every desktop screen has a phone frame: bottom navigation, bottom sheets and a floating action button.",
+   "fill": "red",
+   "page": "mobile"
   }
  },
  "designSystems": []
