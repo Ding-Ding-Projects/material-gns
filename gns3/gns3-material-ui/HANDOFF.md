@@ -1,10 +1,11 @@
 # Handoff: implement the GNS3 Material UI
 
-Audience: the next agent implementing this design. The design is finished for the four core screens; the app is not started.
+Audience: the next agent implementing this design. The design now covers 20 screens; the app is not started.
 
 ## What exists
 - Design canvas (editable): https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
-- Design source in `design/`: `Main.dc.html` (Workspace), `Projects.dc.html`, `Library.dc.html`, `Settings.dc.html`, plus `canvas.json` (layout index). These are Design Component files; read them as the visual spec. Markup, spacing, type sizes and colours in them are exact.
+- Design source in `design/`: 20 Design Component files plus `canvas.json`. Read them as the visual spec; markup, spacing, type sizes and colours are exact. `design/generator/` regenerates them from Python helpers (`lib.py` has the shared tokens, icons and components).
+- Artboards: Main (Workspace), Projects, Library, NodeProps, Console, Infra (snapshots and servers), Regex, Animation, Welcome, Setup, Settings, InstallOk, InstallFail, Updates, Deploy, Instances, Minecraft, MobileWorkspace, MobileProjects, MobileDeploy.
 - Upstream sources, shallow snapshots, in sibling folders of `gns3/` (see `../SOURCES.md` for commits). `gns3-server` is the backend this app talks to.
 
 ## Decisions already made
@@ -12,16 +13,11 @@ Audience: the next agent implementing this design. The design is finished for th
 - Runtime: Electron desktop app. This was chosen explicitly for this project.
 - Material Design 3. Accent colour and dark theme are theme inputs (see tokens below).
 
-## Design tokens (from the design source)
-Light: bg #F5FAFB, surface 1/2/3 #EDF3F4 / #E5ECEE / #DCE5E7, on-surface #171D1E, on-variant #3F484B, outline #BAC5C8, primary = accent (default #0B6B7A), on-primary #FFFFFF, primary container = accent mixed 82% to white, on-primary-container = accent mixed 60% to black, ok #1B7F3B, warn #8A5A00.
-Dark: bg #0F1415, surfaces #161C1E / #1D2528 / #262F32, on-surface #E1E8EA, on-variant #B4C0C4, outline #3A4549, primary = accent mixed 55% to white, on-primary #0A1A1D, primary container = accent mixed 45% to bg, ok #7BD88F, warn #F2C14E.
-Type: Roboto, Roboto Mono for consoles. Shape: 12 to 20 px radii on cards and fields, full pill for buttons. Targets at least 44 px.
+## Design tokens
+Defined in `design/generator/lib.py` (theme script at the bottom, `TAIL`). Two inputs: accent colour (default #6D8BFF) and dark or light (default dark). Surfaces are the background mixed with the accent at 7, 11 and 17 percent; primary container is the accent mixed toward the background; tertiary is teal (#2DD4BF dark, #0F766E light); status colours ok, warn and error each have a container tone. Type: Roboto Flex for UI, Roboto Mono for consoles. Shapes: 24 to 32 px radii on panels, pill buttons, 44 px minimum targets. Motion: rise-in on lists, flowing dashed links, pop and ring on success, shake on failure. Implement these as CSS variables so Tweaks and the Settings theme switch use the same values.
 
 ## Screens
-1. Workspace: top bar (project name, server status chip, search, Start all, Stop all, Snapshot), navigation rail, devices dock (left), topology canvas with dotted grid and node status dots, extended "Add link" button, properties dock (right), console dock with tabs (bottom).
-2. Projects: filter chips, card grid, open/import/restore actions.
-3. Library: category chips, template cards, appliance wizard stepper (choose server, version, images, finish).
-4. Settings: category list and switch rows; projects folder and server URL fields.
+See ROADMAP for the checklist. Key behaviours to implement beyond what is drawn: docked tab groups can be dragged (dashed drop panel marks the target), a regex builder button beside every search field opens the Regex screen, sound effects are off by default with a switch in the top bar and Settings, and the first account created becomes the owner.
 
 ## API surface to implement against (gns3-server 2.2.x, prefix /v2)
 - Projects: `/projects`, `/projects/{id}`, `/open`, `/close`, `/export`, `/import`, `/duplicate`, `/stats`
@@ -42,7 +38,7 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 - Unfinished work stays visibly unfinished in the app and in ROADMAP.
 
 ## Not done yet
-- Design for dialogs (node properties, preferences sub-pages), packet capture, snapshots, first-run setup, install screens and mobile frames. See ROADMAP.
+- Remaining dialogs, mobile frames, docs site and web login page designs. See ROADMAP.
 - No code, no build scripts, no CI.
 
 ## Suggested first steps

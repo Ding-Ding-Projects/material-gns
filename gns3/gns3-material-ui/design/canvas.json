@@ -16,8 +16,8 @@
    "w": 1440,
    "h": 900,
    "title": "Workspace",
-   "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "expand": "fill"
   },
   "Projects.dc.html": {
    "x": 1520,
@@ -25,8 +25,8 @@
    "w": 1440,
    "h": 900,
    "title": "Projects",
-   "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "expand": "fill"
   },
   "Library.dc.html": {
    "x": 3040,
@@ -34,16 +34,157 @@
    "w": 1440,
    "h": 900,
    "title": "Library",
-   "expand": "fill",
-   "is_interactive": true
+   "is_interactive": true,
+   "expand": "fill"
   },
-  "Settings.dc.html": {
+  "NodeProps.dc.html": {
    "x": 4560,
    "y": 0,
    "w": 1440,
    "h": 900,
+   "title": "Node properties",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Console.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Console and capture",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Infra.dc.html": {
+   "x": 0,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Snapshots and servers",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Regex.dc.html": {
+   "x": 1520,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Regex builder",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Animation.dc.html": {
+   "x": 3040,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Animation editor",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Welcome.dc.html": {
+   "x": 4560,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Welcome, first owner account",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Setup.dc.html": {
+   "x": 6080,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "First-run setup",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
    "title": "Settings",
-   "expand": "fill",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "InstallOk.dc.html": {
+   "x": 1520,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Install success",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "InstallFail.dc.html": {
+   "x": 3040,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Install failure",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Updates.dc.html": {
+   "x": 4560,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Updates and build",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Deploy.dc.html": {
+   "x": 6080,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Deploy hub",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Instances.dc.html": {
+   "x": 0,
+   "y": 4260,
+   "w": 1440,
+   "h": 900,
+   "title": "Instance manager",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Minecraft.dc.html": {
+   "x": 1520,
+   "y": 4260,
+   "w": 1440,
+   "h": 900,
+   "title": "Server manager",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MobileWorkspace.dc.html": {
+   "x": 3040,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile workspace",
+   "is_interactive": true
+  },
+  "MobileProjects.dc.html": {
+   "x": 3510,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile projects",
+   "is_interactive": true
+  },
+  "MobileDeploy.dc.html": {
+   "x": 3980,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile deploy",
    "is_interactive": true
   }
  },
@@ -51,22 +192,73 @@
   "Main.dc.html",
   "Projects.dc.html",
   "Library.dc.html",
-  "Settings.dc.html"
+  "NodeProps.dc.html",
+  "Console.dc.html",
+  "Infra.dc.html",
+  "Regex.dc.html",
+  "Animation.dc.html",
+  "Welcome.dc.html",
+  "Setup.dc.html",
+  "Settings.dc.html",
+  "InstallOk.dc.html",
+  "InstallFail.dc.html",
+  "Updates.dc.html",
+  "Deploy.dc.html",
+  "Instances.dc.html",
+  "Minecraft.dc.html",
+  "MobileWorkspace.dc.html",
+  "MobileProjects.dc.html",
+  "MobileDeploy.dc.html"
  ],
  "notes": {
-  "t1": {
+  "t0": {
    "x": 0,
    "y": -300,
-   "text": "GNS3 Material redesign: workspace, projects, library, settings",
+   "text": "Core app: workspace, projects, library, node dialog, console and capture",
    "kind": "title1",
-   "maxW": 5999
+   "maxW": 7520
+  },
+  "t1": {
+   "x": 0,
+   "y": 1120,
+   "text": "Servers and snapshots, regex builder, animation editor, first-run",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "t2": {
+   "x": 0,
+   "y": 2540,
+   "text": "Settings, install takeovers, updates and build, deploy hub",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "t3": {
+   "x": 0,
+   "y": 3960,
+   "text": "Instance manager, server manager, mobile parity",
+   "kind": "title1",
+   "maxW": 7520
   },
   "s1": {
    "x": 0,
-   "y": -170,
-   "w": 420,
-   "text": "Tweaks on every artboard: accent colour and dark theme. Same rail and tokens across all four screens.",
+   "y": -520,
+   "w": 520,
+   "text": "Theme tweaks on every screen: accent colour and dark or light. Sound effects have an off switch in the top bar and Settings.",
    "fill": "teal"
+  },
+  "s2": {
+   "x": 600,
+   "y": -520,
+   "w": 520,
+   "text": "Docked panels follow dockview: drag the grip to move a tab group, the dashed drop panel shows a target.",
+   "fill": "blue"
+  },
+  "s3": {
+   "x": 1200,
+   "y": -520,
+   "w": 520,
+   "text": "A regex builder button sits beside every search field and opens the full builder.",
+   "fill": "purple"
   }
  },
  "designSystems": []
