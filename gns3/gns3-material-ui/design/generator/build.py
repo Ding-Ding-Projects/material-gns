@@ -1,6 +1,6 @@
 import json, os, re
-import p1, p2, p3, p4, p5, p6, p7, p8, p9
-P = {**p1.P, **p2.P, **p3.P, **p4.P, **p5.P, **p6.P, **p7.P, **p8.P, **p9.P}
+import p1, p2, p3, p4, p5, p6, p7, p8, p9, p10
+P = {**p1.P, **p2.P, **p3.P, **p4.P, **p5.P, **p6.P, **p7.P, **p8.P, **p9.P, **p10.P}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 if not os.path.isdir(os.path.join(out, 'generator')) and os.path.isdir('/home/claude/design/project'): out = '/home/claude/design/project'
 for f in os.listdir(out):
@@ -16,6 +16,7 @@ groups = [
  ('hosting', 'Hosting', ['Deploy','DeploySuccess','Instances','FlowDocker','FlowVBox','FlowVMware','FlowUSB','FlowPi','FlowAWS','FlowAppliance'], 'Deploy hub, instance manager and every target flow', 'Each target ends with a hand-back: a link, or SSH with the key already added. The Amazon flow signs in through the AWS CLI.', 'teal'),
  ('play', 'Play', ['Minecraft'], 'Minecraft server manager', 'Servers, console, players, backups and performance in one screen.', 'green'),
  ('web', 'Docs and web', ['Docs','About','DocsPDF'], 'Docs site, About homepage and phone-size PDF', 'Public pages for the GitHub Pages site. Every docs site also ships a phone-size PDF.', 'pink'),
+ ('site', 'Website', ['SiteHome','SiteAppearance','SiteTools','SiteChangelog','SiteMobile'], 'The project website: tabs, appearance, tools, changelog and docs', 'The Day Teet Hui design: tabbed pages, language modes, appearance editor, tour, authenticator, schedules and changelog. It states plainly that it is not the app.', 'blue'),
  ('mobile', 'Mobile', mobile, 'Phone frames for every screen', 'Every desktop screen has a phone frame: bottom navigation, bottom sheets and a floating action button.', 'red'),
 ]
 boards = {}; order = []; notes = {}; pages = []

@@ -43,6 +43,10 @@
    "name": "Docs and web"
   },
   {
+   "id": "site",
+   "name": "Website"
+  },
+  {
    "id": "mobile",
    "name": "Mobile"
   }
@@ -458,6 +462,56 @@
    "is_interactive": true,
    "expand": "fill"
   },
+  "SiteHome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website: Overview",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SiteAppearance.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website: Appearance and tour",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SiteTools.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website: Tools",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SiteChangelog.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website: Changelog",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SiteMobile.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Website: Docs and boundary",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
   "MobileWorkspace.dc.html": {
    "x": 0,
    "y": 0,
@@ -690,6 +744,11 @@
   "Docs.dc.html",
   "About.dc.html",
   "DocsPDF.dc.html",
+  "SiteHome.dc.html",
+  "SiteAppearance.dc.html",
+  "SiteTools.dc.html",
+  "SiteChangelog.dc.html",
+  "SiteMobile.dc.html",
   "MobileWorkspace.dc.html",
   "MobileProjects.dc.html",
   "MobileDeploy.dc.html",
@@ -872,6 +931,22 @@
    "text": "Public pages for the GitHub Pages site. Every docs site also ships a phone-size PDF.",
    "fill": "pink",
    "page": "web"
+  },
+  "site_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "The project website: tabs, appearance, tools, changelog and docs",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "site"
+  },
+  "site_s": {
+   "x": 0,
+   "y": -560,
+   "w": 560,
+   "text": "The Day Teet Hui design: tabbed pages, language modes, appearance editor, tour, authenticator, schedules and changelog. It states plainly that it is not the app.",
+   "fill": "blue",
+   "page": "site"
   },
   "mobile_t0": {
    "x": 0,

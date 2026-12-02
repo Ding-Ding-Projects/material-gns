@@ -1,10 +1,10 @@
 # Handoff: implement the GNS3 Material UI
 
-Audience: the next agent implementing this design. The design now covers 62 artboards on 9 canvas pages; the app is not started.
+Audience: the next agent implementing this design. The design now covers 67 artboards on 10 canvas pages; the app is not started.
 
 ## What exists
 - Design canvas (editable): https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
-- Design source in `design/`: 62 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p9` hold the screens).
+- Design source in `design/`: 67 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p9` hold the screens).
 - Upstream sources, shallow snapshots, in sibling folders of `gns3/` (see `../SOURCES.md` for commits). `gns3-server` is the backend this app talks to.
 
 ## Decisions already made
@@ -53,3 +53,4 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 - Settings and Preferences: vertical tab panels; the dark switch drives the theme.
 - Install and deploy takeovers (success and failure) are full-screen animated sequences with a Replay button.
 - Public docs site lives in `site/` and is published with GitHub Pages (`.github/workflows/pages.yml`).
+- Website boards (page "Website"): SiteHome, SiteAppearance, SiteTools, SiteChangelog and SiteMobile design the project site in `site/`, which already implements them.
