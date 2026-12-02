@@ -1,0 +1,4 @@
+{
+    "vm_name": "debian-bird2.qcow2",
+    "setup_script": "bird2.sh"
+}

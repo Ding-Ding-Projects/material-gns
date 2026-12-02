@@ -1,0 +1,111 @@
+name: CI build
+
+on:
+  workflow_dispatch: # run manually https://docs.github.com/en/actions/using-workflows/manually-running-a-workflow
+  push:
+    branches: [ "master" ] # run for these branches
+  pull_request:
+    branches: [ "master" ] # run for pull requests that target these branches
+
+env:
+  BUILD_TYPE: RelWithDebInfo # CMake build type (Release, Debug, RelWithDebInfo, etc.)
+
+jobs:
+  # ----------------------------------------------------------------------------------------------
+  linux-amd64:
+    name: Linux (amd64/x86_64)
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Install dependencies with APT (libelf, libpcap)
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libelf-dev libpcap0.8-dev
+
+    - name: Configure with CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DDYNAMIPS_CODE=both -DBUILD_UDP_RECV=ON -DBUILD_UDP_SEND=ON -DCMAKE_INSTALL_PREFIX=${{github.workspace}}/build/install -DCPACK_PACKAGE_FILE_NAME=dynamips-package -DCPACK_GENERATOR=ZIP
+
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
+
+    - name: Test
+      run: |
+        set -x
+        cd ${{github.workspace}}/build
+        ctest --verbose --build-config ${{env.BUILD_TYPE}}
+        ./stable/dynamips -e
+        ./unstable/dynamips_amd64_unstable -e
+
+    - name: Install
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --target install
+
+    - name: Package
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --target package
+
+    - name: Upload success
+      if: ${{ success() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: linux-amd64-success
+        path: |
+          ${{github.workspace}}/build/install/
+          ${{github.workspace}}/build/dynamips-package.zip
+        compression-level: 9 # maximum compression
+
+    - name: Upload failure
+      if: ${{ failure() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: linux-amd64-failure
+        path: ${{github.workspace}}/build/
+        compression-level: 9 # maximum compression
+
+  # ----------------------------------------------------------------------------------------------
+  linux-arm64:
+    name: Linux (arm64/aarch64)
+    runs-on: ubuntu-26.04-arm
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Install dependencies with APT (libelf, libpcap)
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libelf-dev libpcap0.8-dev
+
+    - name: Configure with CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DDYNAMIPS_CODE=stable -DBUILD_UDP_RECV=ON -DBUILD_UDP_SEND=ON -DCMAKE_INSTALL_PREFIX=${{github.workspace}}/build/install -DCPACK_PACKAGE_FILE_NAME=dynamips-package -DCPACK_GENERATOR=ZIP
+
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
+
+    - name: Test
+      run: |
+        set -x
+        cd ${{github.workspace}}/build
+        ctest --verbose --build-config ${{env.BUILD_TYPE}}
+        ./stable/dynamips -e
+
+    - name: Install
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --target install
+
+    - name: Package
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --target package
+
+    - name: Upload success
+      if: ${{ success() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: linux-arm64-success
+        path: |
+          ${{github.workspace}}/build/install/
+          ${{github.workspace}}/build/dynamips-package.zip
+        compression-level: 9 # maximum compression
+
+    - name: Upload failure
+      if: ${{ failure() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: linux-arm64-failure
+        path: ${{github.workspace}}/build/
+        compression-level: 9 # maximum compression

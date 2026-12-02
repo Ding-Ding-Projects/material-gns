@@ -1,0 +1,34 @@
+# Name			Directory	[Base Image]	[Build Options]
+
+--platform=linux/amd64,linux/arm64					# global options
+
+alpinet			alpinet
+endhost			endhost
+haproxy			haproxy
+ipterm-base		ipterm/base
+ipterm			ipterm/cli
+webterm			ipterm/web
+# jupyter: only available for linux/amd64
+jupyter:v2		jupyter			--platform=linux/amd64
+# kalilinux: base image is updated too often, use manual build on base updates
+kalilinux		kalilinux	NONE
+# mikrotik-winbox: only available for linux/amd64
+mikrotik-winbox		mikrotik-winbox			--platform=linux/amd64
+ostinato-wireshark	ostinato-wireshark
+openvswitch		openvswitch
+ovs-snmp		ovs-snmp
+pyats			pyats
+ubuntu:resolute	ubuntu
+web-wireshark	web-wireshark
+frr	frr
+
+# Tests
+xeyes			xeyes
+
+#
+# The following images are not used by any appliance
+#
+
+# GNS3 Developers
+#dhcp			dhcp
+#snmpsimulator		snmpsimulator

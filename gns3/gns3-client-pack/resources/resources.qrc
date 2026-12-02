@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/help.svg</file>
+        <file>icons/quit.svg</file>
+        <file>icons/reload.svg</file>
+        <file>icons/config.svg</file>
+        <file>images/gns3_logo.png</file>
+        <file>images/gns3_webclient.ico</file>
+    </qresource>
+</RCC>

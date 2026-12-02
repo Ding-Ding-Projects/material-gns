@@ -1,0 +1,31 @@
+autostart = False
+version = 0.8.6
+[127.0.0.1:7200]
+    workingdir = /tmp
+    udp = 10001
+    [[3660]]
+        image = /home/daniel/GNS3/Images/3660/c3660-jk9o3s-mz.124-19.image
+        idlepc = 0x6056c1ec
+        sparsemem = True
+        chassis = 3660
+    [[ROUTER R1]]
+        model = 3660
+        console = 2103
+        aux = 2503
+        cnfg = configs/R1.cfg
+        f0/0 = SW1 2
+        x = -20.0
+        y = -12.0
+        z = 1.0
+[GNS3-DATA]
+    configs = configs
+    [[NOTE 1]]
+        text = "Sales VLAN\n300 Users"
+        x = 48.0
+        y = -120.5
+        color = "#ff5500"
+    [[NOTE 2]]
+        text = "Servers VLAN\n20 Servers"
+        x = -220.0
+        y = -121.5
+        color = "#1a1a1a"
