@@ -328,8 +328,18 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "Instances.dc.html": {
+  "DeploySuccess.dc.html": {
    "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Deploy launch",
+   "page": "hosting",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Instances.dc.html": {
+   "x": 3040,
    "y": 0,
    "w": 1440,
    "h": 900,
@@ -339,7 +349,7 @@
    "expand": "fill"
   },
   "FlowDocker.dc.html": {
-   "x": 3040,
+   "x": 4560,
    "y": 0,
    "w": 1440,
    "h": 900,
@@ -349,7 +359,7 @@
    "expand": "fill"
   },
   "FlowVBox.dc.html": {
-   "x": 4560,
+   "x": 6080,
    "y": 0,
    "w": 1440,
    "h": 900,
@@ -359,8 +369,8 @@
    "expand": "fill"
   },
   "FlowVMware.dc.html": {
-   "x": 6080,
-   "y": 0,
+   "x": 0,
+   "y": 1420,
    "w": 1440,
    "h": 900,
    "title": "Deployment app: VMware",
@@ -369,7 +379,7 @@
    "expand": "fill"
   },
   "FlowUSB.dc.html": {
-   "x": 0,
+   "x": 1520,
    "y": 1420,
    "w": 1440,
    "h": 900,
@@ -379,7 +389,7 @@
    "expand": "fill"
   },
   "FlowPi.dc.html": {
-   "x": 1520,
+   "x": 3040,
    "y": 1420,
    "w": 1440,
    "h": 900,
@@ -389,7 +399,7 @@
    "expand": "fill"
   },
   "FlowAWS.dc.html": {
-   "x": 3040,
+   "x": 4560,
    "y": 1420,
    "w": 1440,
    "h": 900,
@@ -399,7 +409,7 @@
    "expand": "fill"
   },
   "FlowAppliance.dc.html": {
-   "x": 4560,
+   "x": 6080,
    "y": 1420,
    "w": 1440,
    "h": 900,
@@ -627,6 +637,15 @@
    "title": "Dialogs mobile",
    "page": "mobile",
    "is_interactive": true
+  },
+  "MobileDeploySuccess.dc.html": {
+   "x": 1880,
+   "y": 2728,
+   "w": 390,
+   "h": 844,
+   "title": "Deploy launch mobile",
+   "page": "mobile",
+   "is_interactive": true
   }
  },
  "order": [
@@ -658,6 +677,7 @@
   "InstallFail.dc.html",
   "Updates.dc.html",
   "Deploy.dc.html",
+  "DeploySuccess.dc.html",
   "Instances.dc.html",
   "FlowDocker.dc.html",
   "FlowVBox.dc.html",
@@ -689,7 +709,8 @@
   "MobileInstallOk.dc.html",
   "MobileInstallFail.dc.html",
   "MobileDocs.dc.html",
-  "MobileDialogs.dc.html"
+  "MobileDialogs.dc.html",
+  "MobileDeploySuccess.dc.html"
  ],
  "notes": {
   "core_t0": {
@@ -809,7 +830,7 @@
    "y": 1120,
    "text": "Deploy hub, instance manager and every target flow",
    "kind": "title1",
-   "maxW": 6000,
+   "maxW": 7520,
    "page": "hosting"
   },
   "hosting_s": {
@@ -873,7 +894,7 @@
    "y": 2428,
    "text": "Phone frames for every screen",
    "kind": "title1",
-   "maxW": 1800,
+   "maxW": 2270,
    "page": "mobile"
   },
   "mobile_s": {

@@ -25,39 +25,63 @@ image='M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01', star='M12 4l2.5 5 5.5.8-4 3.
 users='M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20a7 7 0 0 1 14 0M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5', globe='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
 lock='M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', export='M12 15V4M8 8l4-4 4 4M5 14v6h14v-6', back='M15 5l-7 7 7 7', fwd='M9 5l7 7-7 7', down='M6 9l6 6 6-6',
 )
+import re as _re
+REG = {}
+_n = [0]
+def _id():
+    _n[0] += 1
+    return 'c%d' % _n[0]
+class TG:
+    def __init__(self, n, active=0):
+        self.id = _id(); self.n = n; REG[self.id] = ('tabs', n, active)
+    def on(self, i): return '{{%s_%d}}' % (self.id, i)
+    def bg(self, i): return '{{%s_%d_bg}}' % (self.id, i)
+    def fg(self, i): return '{{%s_%d_fg}}' % (self.id, i)
+    def bd(self, i): return '{{%s_%d_bd}}' % (self.id, i)
+    def show(self, i): return '{{%s_%d_p}}' % (self.id, i)
+    def panel(self, i, html, active=0):
+        return '<sc-if value="%s" hint-placeholder-val="{{ %s }}">%s</sc-if>' % (self.show(i), 'true' if i == active else 'false', html)
 def ic(n, s=20, sw=1.8):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{I[n]}"/></svg>'
-def btn(t, k='fill', i=None, h=44, extra=''):
+def btn(t, k='fill', i=None, h=44, extra='', to=None):
     s = {'fill':'background:var(--pri);color:var(--onpri);border:0','tonal':'background:var(--pc);color:var(--onpc);border:0','out':'background:transparent;color:var(--on);border:1px solid var(--line)','text':'background:transparent;color:var(--pri);border:0','err':'background:var(--err);color:#fff;border:0','ter':'background:var(--ter);color:var(--onter);border:0'}[k]
-    return f'<button class="hv" style="height:{h}px;padding:0 {20 if not i else 18}px 0 {20 if not i else 14}px;border-radius:{h//2}px;{s};font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;{extra}">{ic(i,18) if i else ""}{t}</button>'
+    tag = f'a href="{to}"' if to else 'button'; end = 'a' if to else 'button'
+    return f'<{tag} class="hv" style="height:{h}px;padding:0 {20 if not i else 18}px 0 {20 if not i else 14}px;border-radius:{h//2}px;{s};font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;{extra}">{ic(i,18) if i else ""}{t}</{end}>'
 def ibtn(i, label, tonal=False, s=44):
     bg = 'background:var(--pc);color:var(--onpc)' if tonal else 'background:var(--s3);color:var(--on)'
     return f'<button class="hv" aria-label="{label}" style="width:{s}px;height:{s}px;flex:none;border-radius:50%;border:0;{bg};display:inline-flex;align-items:center;justify-content:center;cursor:pointer">{ic(i,20)}</button>'
 def chip(t, on=False, i=None):
-    st = 'background:var(--pc);color:var(--onpc);border:1px solid transparent' if on else 'background:transparent;color:var(--on);border:1px solid var(--line)'
-    return f'<span style="height:36px;padding:0 {14 if i else 16}px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;{st}">{ic(i,16) if i else ""}{t}</span>'
+    c = _id(); REG[c] = ('chip', on)
+    return '<button class="hv" onClick="{{%s}}" style="height:36px;padding:0 %dpx;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;background:{{%s_bg}};color:{{%s_fg}};border:1px solid {{%s_bd}}">%s%s</button>' % (c, 14 if i else 16, c, c, c, ic(i, 16) if i else '', t)
 def badge(t, k='pc'):
     c = {'pc':'background:var(--pc);color:var(--onpc)','ok':'background:var(--okc);color:var(--ok)','warn':'background:var(--warnc);color:var(--warn)','err':'background:var(--errc);color:var(--err)','mut':'background:var(--s3);color:var(--on2)','ter':'background:var(--tc);color:var(--ter)'}[k]
     return f'<span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:500;{c}">{t}</span>'
 def field(l, v, ico=None, mono=False):
     f = "font-family:'Roboto Mono',monospace;font-size:14px" if mono else 'font-size:15px'
     return f'<label style="display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;border-radius:16px;border:1px solid var(--line);background:var(--s2)">{ic(ico,20) if ico else ""}<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:var(--on2)">{l}</span><span style="{f};overflow:hidden;text-overflow:ellipsis">{v}</span></span></label>'
-def sw(on, label=''):
-    bg = 'var(--pri)' if on else 'var(--s3)'; kn = 'var(--onpri)' if on else 'var(--on2)'; left = 24 if on else 4
-    return f'<span role="img" aria-label="{label} {"on" if on else "off"}" style="flex:none;width:52px;height:32px;border-radius:16px;background:{bg};position:relative;display:inline-block"><span style="position:absolute;top:4px;left:{left}px;width:24px;height:24px;border-radius:50%;background:{kn}"></span></span>'
+def sw(on, label='', bind=None):
+    i = _id(); REG[i] = ('swdark' if bind == 'dark' else 'sw', on)
+    return '<button class="hv" onClick="{{%s}}" role="switch" aria-label="%s" style="flex:none;width:52px;height:32px;border-radius:16px;border:0;padding:0;cursor:pointer;background:{{%s_bg}};position:relative;display:inline-block"><span style="position:absolute;top:4px;left:{{%s_l}}px;width:24px;height:24px;border-radius:50%%;background:{{%s_k}};transition:left .2s"></span></button>' % (i, label, i, i, i)
 def card(c, pad=20, st=''):
     return f'<section style="border-radius:28px;background:var(--s1);border:1px solid var(--line);padding:{pad}px;{st}">{c}</section>'
 def sect(t):
     return f'<div style="font-size:12px;font-weight:500;letter-spacing:.9px;color:var(--on2);text-transform:uppercase">{t}</div>'
 def prog(p, col='var(--pri)', h=8):
     return f'<div style="height:{h}px;border-radius:{h//2}px;background:var(--s3);overflow:hidden"><div style="width:{p}%;height:100%;border-radius:{h//2}px;background:{col}"></div></div>'
-def tabs(names, active=0, grip=True):
-    out = ''
+def tabs(names, active=0, grip=True, panels=None):
+    g = TG(len(names), active); out = ''
     for i, n in enumerate(names):
-        a = i == active
-        out += f'<span style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:500;background:{"var(--pc)" if a else "transparent"};color:{"var(--onpc)" if a else "var(--on2)"}">{n}</span>'
-    g = f'<span title="Drag to dock" style="color:var(--on2);display:inline-flex;margin-right:2px">{ic("more",18)}</span>' if grip else ''
-    return f'<div style="display:flex;align-items:center;gap:4px;padding:8px 10px">{g}{out}<span style="flex:1"></span><span style="color:var(--on2);display:inline-flex">{ic("more",18)}</span></div>'
+        out += '<button class="hv" onClick="%s" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;border:0;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;background:%s;color:%s">%s</button>' % (g.on(i), g.bg(i), g.fg(i), n)
+    gr = '<span title="Drag to dock" style="color:var(--on2);display:inline-flex;margin-right:2px">%s</span>' % ic('more', 18) if grip else ''
+    strip = '<div style="display:flex;align-items:center;gap:4px;padding:8px 10px;flex-wrap:wrap">%s%s<span style="flex:1"></span><span style="color:var(--on2);display:inline-flex">%s</span></div>' % (gr, out, ic('more', 18))
+    if panels:
+        strip += ''.join(g.panel(i, p, active) for i, p in enumerate(panels))
+    return strip
+def vtabs(items, active=0, panels=None):
+    g = TG(len(items), active); out = ''
+    for i, (k, n) in enumerate(items):
+        out += '<button class="hv" onClick="%s" style="display:flex;align-items:center;gap:12px;width:100%%;min-height:48px;padding:0 18px;border-radius:24px;border:0;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;text-align:left;background:%s;color:%s">%s%s</button>' % (g.on(i), g.bg(i), g.fg(i), ic(k, 20), n)
+    return g, out
 def node(label, kind, x, y, st='run', sel=False):
     col = {'run':'var(--ok)','stop':'var(--dot)','sus':'var(--warn)'}[st]
     bg = 'var(--pc)' if kind in ('router',) else ('var(--tc)' if kind in ('fw','cloud') else 'var(--s3)')
@@ -114,24 +138,47 @@ TAIL = '''</div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6D8BFF","options":["#6D8BFF","#2DD4BF","#C084FC","#FB923C"],"section":"Theme"},"dark":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":@@W@@,"height":@@H@@}}'>
 class Component extends DCLogic {
+@@METHODS@@
   renderVals() {
     const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,'0')).join('')};
-    const dark=this.props.dark??true, ac=this.props.accent??'#6D8BFF';
+    const dark=this.state.dark??this.props.dark??true, ac=this.props.accent??'#6D8BFF';const X={};@@CTL@@
     const bg=dark?'#0B0E14':mix('#FFFFFF',ac,.04);
     const T=dark?{bg,s1:mix(bg,ac,.07),s2:mix(bg,ac,.11),s3:mix(bg,ac,.17),on:'#E6EAF4',on2:'#AAB3C9',line:mix(bg,ac,.26),pri:mix(ac,'#ffffff',.42),onpri:'#0B0E14',pc:mix(ac,bg,.62),onpc:mix(ac,'#ffffff',.86),ter:'#2DD4BF',onter:'#06201C',tc:'#0F3A35',ok:'#6EE7A0',okc:'#12361F',warn:'#FBBF24',warnc:'#3D2E06',err:'#FF8A8A',errc:'#451A1A',dot:'#3A4358',glowc:mix(bg,ac,.28)+'88',glow2:'#2DD4BF22'}
       :{bg,s1:mix('#FFFFFF',ac,.07),s2:mix('#FFFFFF',ac,.11),s3:mix('#FFFFFF',ac,.17),on:'#14172A',on2:'#464C66',line:mix('#FFFFFF',ac,.32),pri:mix(ac,'#000000',.25),onpri:'#FFFFFF',pc:mix(ac,'#FFFFFF',.78),onpc:mix(ac,'#000000',.62),ter:'#0F766E',onter:'#FFFFFF',tc:'#CCF3EE',ok:'#15803D',okc:'#D8F5E2',warn:'#8A5A00',warnc:'#FCEBC2',err:'#B3261E',errc:'#FBDAD7',dot:'#B7BFD3',glowc:mix('#FFFFFF',ac,.3)+'99',glow2:'#2DD4BF22'};
-    return {themeVars:Object.entries(T).map(([k,v])=>`--${k}:${v}`).join(';')};
+    return {themeVars:Object.entries(T).map(([k,v])=>`--${k}:${v}`).join(';'),show:this.state.show!==false,replay:()=>{this.setState({show:false});setTimeout(()=>this.setState({show:true}),80)},...X};
   }
 }
 </script>
 </body>
 </html>
 '''
-def page(title, act, body, h=900, w=1440, topbar=None, shell=True):
+def ctl_js(html):
+    ids = sorted(set(_re.findall(r'\{\{(c\d+)', html)), key=lambda x: int(x[1:])); js = ''
+    for i in ids:
+        k = REG[i]
+        if k[0] in ('sw', 'swdark'):
+            if k[0] == 'sw':
+                js += "const %s_v=this.state.%s??%s;X.%s=()=>this.setState({%s:!%s_v});" % (i, i, 'true' if k[1] else 'false', i, i, i)
+            else:
+                js += "const %s_v=dark;X.%s=()=>this.setState({dark:!dark});" % (i, i)
+            js += "X.%s_bg=%s_v?'var(--pri)':'var(--s3)';X.%s_k=%s_v?'var(--onpri)':'var(--on2)';X.%s_l=%s_v?24:4;" % (i, i, i, i, i, i)
+        elif k[0] == 'chip':
+            js += "const %s_v=this.state.%s??%s;X.%s=()=>this.setState({%s:!%s_v});X.%s_bg=%s_v?'var(--pc)':'transparent';X.%s_fg=%s_v?'var(--onpc)':'var(--on)';X.%s_bd=%s_v?'transparent':'var(--line)';" % (i, i, 'true' if k[1] else 'false', i, i, i, i, i, i, i, i, i)
+        elif k[0] == 'tabs':
+            js += "const %s_a=this.state.%s??%d;" % (i, i, k[2])
+            for j in range(k[1]):
+                js += "X.%s_%d=()=>this.setState({%s:%d});X.%s_%d_bg=%s_a===%d?'var(--pc)':'transparent';X.%s_%d_fg=%s_a===%d?'var(--onpc)':'var(--on2)';X.%s_%d_bd=%s_a===%d?'var(--pri)':'var(--line)';X.%s_%d_p=%s_a===%d;" % (i, j, i, j, i, j, i, j, i, j, i, j, i, j, i, j, i, j, i, j)
+    return js
+def page(title, act, body, h=900, w=1440, topbar=None, shell=True, css='', logic='', methods=''):
     inner = (rail(act) + f'<main style="flex:1;min-width:0;display:flex;flex-direction:column;padding-bottom:12px">{topbar or ""}{body}</main>') if shell else body
-    s = HEAD.replace('@@TITLE@@', title) + SHELL_OPEN.replace('@@H@@', str(h)) + inner + TAIL.replace('@@W@@', str(w)).replace('@@H@@', str(h))
+    s = HEAD.replace('@@TITLE@@', title).replace('</style>', css + '</style>') + SHELL_OPEN.replace('@@H@@', str(h)) + inner + TAIL.replace('@@W@@', str(w)).replace('@@H@@', str(h))
+    s = s.replace('@@CTL@@', ctl_js(s) + logic).replace('@@METHODS@@', methods)
     return s
 def split(*cols):
     return '<div style="flex:1;min-height:0;display:flex;gap:12px;padding:0 16px;flex-wrap:wrap;align-items:stretch">' + ''.join(cols) + '</div>'
 def col(c, grow='1 1 300px', st=''):
     return f'<div style="flex:{grow};min-width:0;display:flex;flex-direction:column;gap:12px;{st}">{c}</div>'
+
+def H(t): return t.replace('[[', '{{').replace(']]', '}}')
+def sid(html):
+    return _re.search(r'\{\{(c\d+)\}\}', html).group(1)
