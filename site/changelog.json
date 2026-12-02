@@ -1,0 +1,47 @@
+[
+{
+"h": "45bad33",
+"d": "2026-12-02T12:39:57-05:00",
+"s": "Add a README linking both project sites"
+},
+{
+"h": "0a5ca5c",
+"d": "2026-12-02T12:38:27-05:00",
+"s": "Fix Cloudflare Pages deploy account lookup"
+},
+{
+"h": "c58885e",
+"d": "2026-12-02T12:37:20-05:00",
+"s": "Make the project site tailored to the app and add a Cloudflare Pages deploy"
+},
+{
+"h": "decf9a3",
+"d": "2026-12-02T12:15:20-05:00",
+"s": "Add Pages site, phone PDF and updated handoff docs"
+},
+{
+"h": "f274b53",
+"d": "2026-12-02T12:12:52-05:00",
+"s": "Make the design interactive and add dramatic takeovers"
+},
+{
+"h": "278b44c",
+"d": "2026-12-02T12:01:06-05:00",
+"s": "Complete GNS3 Material UI design: 60 artboards on 9 canvas pages"
+},
+{
+"h": "50c09e9",
+"d": "2026-12-02T11:52:32-05:00",
+"s": "Redesign GNS3 Material UI: 20 screens with full requirement coverage"
+},
+{
+"h": "078153d",
+"d": "2026-12-02T11:46:17-05:00",
+"s": "Add GNS3 Material UI design source and implementation handoff"
+},
+{
+"h": "d50c7a8",
+"d": "2026-12-02T11:40:49-05:00",
+"s": "Add GNS3 upstream source snapshots in subfolders"
+}
+]
