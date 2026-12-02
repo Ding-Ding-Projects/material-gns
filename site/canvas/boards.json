@@ -1,0 +1,485 @@
+{
+"pages": [
+"Core app",
+"Dialogs and wizards",
+"Tools",
+"Account and settings",
+"Install and updates",
+"Hosting",
+"Play",
+"Docs and web",
+"Website",
+"Mobile"
+],
+"boards": [
+{
+"id": "Main",
+"title": "Workspace",
+"page": "Core app",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Projects",
+"title": "Projects",
+"page": "Core app",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Library",
+"title": "Library",
+"page": "Core app",
+"w": 1440,
+"h": 900
+},
+{
+"id": "NodeProps",
+"title": "Node properties",
+"page": "Core app",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Console",
+"title": "Console and capture",
+"page": "Core app",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Infra",
+"title": "Snapshots and servers",
+"page": "Core app",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Prefs",
+"title": "Preferences",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "ApplWiz3",
+"title": "Add appliance",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "ApplWiz4",
+"title": "Add appliance",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Symbols",
+"title": "Choose a symbol",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Export",
+"title": "Export portable project",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "IdlePC",
+"title": "Idle-PC finder",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Filters",
+"title": "Link filters",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "NewTemplate",
+"title": "New template",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Doctor",
+"title": "Diagnostics",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Capture",
+"title": "Start capture",
+"page": "Dialogs and wizards",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Regex",
+"title": "Regex builder",
+"page": "Tools",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Animation",
+"title": "Animation editor",
+"page": "Tools",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Welcome",
+"title": "Welcome",
+"page": "Account and settings",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Setup",
+"title": "Setup",
+"page": "Account and settings",
+"w": 1440,
+"h": 900
+},
+{
+"id": "SetupServer",
+"title": "Deployment app: Server setup",
+"page": "Account and settings",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Settings",
+"title": "Settings",
+"page": "Account and settings",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Login",
+"title": "Hosted login",
+"page": "Account and settings",
+"w": 1440,
+"h": 900
+},
+{
+"id": "LoginTailscale",
+"title": "Tailscale login page",
+"page": "Account and settings",
+"w": 1440,
+"h": 900
+},
+{
+"id": "InstallOk",
+"title": "Install success",
+"page": "Install and updates",
+"w": 1440,
+"h": 900
+},
+{
+"id": "InstallFail",
+"title": "Install failure",
+"page": "Install and updates",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Updates",
+"title": "Updates and build",
+"page": "Install and updates",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Deploy",
+"title": "Deploy",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "DeploySuccess",
+"title": "Deploy launch",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Instances",
+"title": "Instance manager",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "FlowDocker",
+"title": "Deployment app: Docker",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "FlowVBox",
+"title": "Deployment app: VirtualBox",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "FlowVMware",
+"title": "Deployment app: VMware",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "FlowUSB",
+"title": "Deployment app: USB drive",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "FlowPi",
+"title": "Deployment app: Raspberry Pi",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "FlowAWS",
+"title": "Deployment app: Amazon cloud",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "FlowAppliance",
+"title": "Deployment app: Appliance image builder",
+"page": "Hosting",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Minecraft",
+"title": "Server manager",
+"page": "Play",
+"w": 1440,
+"h": 900
+},
+{
+"id": "Docs",
+"title": "Docs site",
+"page": "Docs and web",
+"w": 1440,
+"h": 900
+},
+{
+"id": "About",
+"title": "About homepage",
+"page": "Docs and web",
+"w": 1440,
+"h": 900
+},
+{
+"id": "DocsPDF",
+"title": "Docs phone PDF page",
+"page": "Docs and web",
+"w": 1440,
+"h": 900
+},
+{
+"id": "SiteHome",
+"title": "Website: Overview",
+"page": "Website",
+"w": 1440,
+"h": 900
+},
+{
+"id": "SiteAppearance",
+"title": "Website: Design system",
+"page": "Website",
+"w": 1440,
+"h": 900
+},
+{
+"id": "SiteTools",
+"title": "Website: Tools",
+"page": "Website",
+"w": 1440,
+"h": 900
+},
+{
+"id": "SiteChangelog",
+"title": "Website: Appearance and tour",
+"page": "Website",
+"w": 1440,
+"h": 900
+},
+{
+"id": "SiteMobile",
+"title": "Website: Canvas",
+"page": "Website",
+"w": 1440,
+"h": 900
+},
+{
+"id": "MobileWorkspace",
+"title": "Workspace mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileProjects",
+"title": "Projects mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileDeploy",
+"title": "Deploy mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileLibrary",
+"title": "Library mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileConsole",
+"title": "Console mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileSettings",
+"title": "Settings mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileRegex",
+"title": "Regex builder mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileAnimation",
+"title": "Animation editor mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileNodeProps",
+"title": "Node properties mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileInfra",
+"title": "Snapshots and servers mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileWelcome",
+"title": "Welcome mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileSetup",
+"title": "Setup mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileUpdates",
+"title": "Updates and build mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileInstances",
+"title": "Instance manager mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileMinecraft",
+"title": "Server manager mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileLogin",
+"title": "Hosted login mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileInstallOk",
+"title": "Install success mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileInstallFail",
+"title": "Install failure mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileDocs",
+"title": "Docs mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileDialogs",
+"title": "Dialogs mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileDeploySuccess",
+"title": "Deploy launch mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+}
+]
+}

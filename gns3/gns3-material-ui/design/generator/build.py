@@ -16,7 +16,7 @@ groups = [
  ('hosting', 'Hosting', ['Deploy','DeploySuccess','Instances','FlowDocker','FlowVBox','FlowVMware','FlowUSB','FlowPi','FlowAWS','FlowAppliance'], 'Deploy hub, instance manager and every target flow', 'Each target ends with a hand-back: a link, or SSH with the key already added. The Amazon flow signs in through the AWS CLI.', 'teal'),
  ('play', 'Play', ['Minecraft'], 'Minecraft server manager', 'Servers, console, players, backups and performance in one screen.', 'green'),
  ('web', 'Docs and web', ['Docs','About','DocsPDF'], 'Docs site, About homepage and phone-size PDF', 'Public pages for the GitHub Pages site. Every docs site also ships a phone-size PDF.', 'pink'),
- ('site', 'Website', ['SiteHome','SiteAppearance','SiteTools','SiteChangelog','SiteMobile'], 'The project website: tabs, appearance, tools, changelog and docs', 'The Day Teet Hui design: tabbed pages, language modes, appearance editor, tour, authenticator, schedules and changelog. It states plainly that it is not the app.', 'blue'),
+ ('site', 'Website', ['SiteHome','SiteAppearance','SiteTools','SiteChangelog','SiteMobile'], 'The project website in Material 3 Expressive: overview, tools, design system, appearance and tour, canvas', 'Matches site/: Material tabs and search bar, tonal palette from the accent, Material shapes behind the workspace preview, and a Canvas page that shows every board. It states plainly that it is not the app.', 'blue'),
  ('mobile', 'Mobile', mobile, 'Phone frames for every screen', 'Every desktop screen has a phone frame: bottom navigation, bottom sheets and a floating action button.', 'red'),
 ]
 boards = {}; order = []; notes = {}; pages = []

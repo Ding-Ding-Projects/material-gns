@@ -477,7 +477,7 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "Website: Appearance and tour",
+   "title": "Website: Design system",
    "page": "site",
    "is_interactive": true,
    "expand": "fill"
@@ -497,7 +497,7 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "Website: Changelog",
+   "title": "Website: Appearance and tour",
    "page": "site",
    "is_interactive": true,
    "expand": "fill"
@@ -507,7 +507,7 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "Website: Docs and boundary",
+   "title": "Website: Canvas",
    "page": "site",
    "is_interactive": true,
    "expand": "fill"
@@ -935,7 +935,7 @@
   "site_t0": {
    "x": 0,
    "y": -300,
-   "text": "The project website: tabs, appearance, tools, changelog and docs",
+   "text": "The project website in Material 3 Expressive: overview, tools, design system, appearance and tour, canvas",
    "kind": "title1",
    "maxW": 7520,
    "page": "site"
@@ -944,7 +944,7 @@
    "x": 0,
    "y": -560,
    "w": 560,
-   "text": "The Day Teet Hui design: tabbed pages, language modes, appearance editor, tour, authenticator, schedules and changelog. It states plainly that it is not the app.",
+   "text": "Matches site/: Material tabs and search bar, tonal palette from the accent, Material shapes behind the workspace preview, and a Canvas page that shows every board. It states plainly that it is not the app.",
    "fill": "blue",
    "page": "site"
   },

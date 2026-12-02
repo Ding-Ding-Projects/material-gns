@@ -53,4 +53,4 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 - Settings and Preferences: vertical tab panels; the dark switch drives the theme.
 - Install and deploy takeovers (success and failure) are full-screen animated sequences with a Replay button.
 - Public docs site lives in `site/` and is published with GitHub Pages (`.github/workflows/pages.yml`).
-- Website boards (page "Website"): SiteHome, SiteAppearance, SiteTools, SiteChangelog and SiteMobile design the project site in `site/`, which already implements them.
+- Website boards (page "Website"): SiteHome, SiteTools, SiteAppearance (design system), SiteChangelog (appearance and tour) and SiteMobile (canvas) design the project site in `site/`, which implements them. `generator/snapshots.py` renders every board to `site/canvas/` for the site's Canvas page; both Pages workflows run it in the build.

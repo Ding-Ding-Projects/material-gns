@@ -2,7 +2,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ['site/**']
+    paths: ['site/**', 'gns3/gns3-material-ui/design/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,11 +19,19 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render canvas board snapshots
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          python gns3/gns3-material-ui/design/generator/snapshots.py gns3/gns3-material-ui/design site/canvas
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Check site coverage
-        run: node site/check-coverage.mjs
+        run: node site/check-coverage.mjs site gns3/gns3-material-ui/design/canvas.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

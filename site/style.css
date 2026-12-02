@@ -115,3 +115,7 @@ footer{text-align:center;color:var(--onv);padding:40px 20px 60px;font-size:.875r
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 .hero{align-items:start;min-height:0}.hero h1{font-size:clamp(3rem,5.6vw,4.6rem)}.stage{margin-top:56px}
 @media(max-width:760px){#bTour,#bSound,#bTheme{display:none}.stage{margin-top:8px;padding:16px}}
+
+.cvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.cvc{border:0;padding:0;text-align:left;background:var(--c1);border-radius:20px;overflow:hidden;cursor:pointer;color:var(--on);transition:border-radius .35s var(--spring)}.cvc:hover{border-radius:28px}.cvc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--c3)}.cvc.ph img{aspect-ratio:16/10;object-fit:contain;background:var(--c3)}.cvc b{display:block;font-weight:500;padding:12px 16px 0}.cvc small{display:block;color:var(--onv);padding:0 16px 12px}
+.chip.on{background:var(--s2c);color:var(--os2c);border-color:transparent}button.chip{cursor:pointer}
+#dCv{width:min(1100px,96vw)}#dCv img{max-height:66vh;object-fit:contain;background:var(--c1)}
