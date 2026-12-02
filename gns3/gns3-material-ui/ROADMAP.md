@@ -2,7 +2,7 @@
 
 Ticks are honest: only finished work is checked. The design has not been reviewed visually by a person yet; expect polish fixes.
 
-## Design (60 artboards on 9 canvas pages)
+## Design (62 artboards on 9 canvas pages)
 - [x] Core app: workspace, projects, library, node properties, console and capture, snapshots and servers
 - [x] Dialogs and wizards: preferences, appliance wizard steps 3 and 4, symbol picker, project export, idle-PC finder, link filters, new template, diagnostics, start capture
 - [x] Tools: regex builder (create, test, debug, use, library, GREP, history), animation editor

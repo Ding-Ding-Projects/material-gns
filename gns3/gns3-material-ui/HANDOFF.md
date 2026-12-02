@@ -1,10 +1,10 @@
 # Handoff: implement the GNS3 Material UI
 
-Audience: the next agent implementing this design. The design now covers 60 artboards on 9 canvas pages; the app is not started.
+Audience: the next agent implementing this design. The design now covers 62 artboards on 9 canvas pages; the app is not started.
 
 ## What exists
 - Design canvas (editable): https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
-- Design source in `design/`: 60 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p6` hold the screens).
+- Design source in `design/`: 62 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p9` hold the screens).
 - Upstream sources, shallow snapshots, in sibling folders of `gns3/` (see `../SOURCES.md` for commits). `gns3-server` is the backend this app talks to.
 
 ## Decisions already made
@@ -44,3 +44,12 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 1. Scaffold Electron with a renderer using the tokens above as CSS variables; port `Main.dc.html` markup as the Workspace view.
 2. Implement the server client and a minimal project open, node start and stop loop.
 3. Add the build scripts early so every step ships an installer.
+
+## Interactive prototype behavior (implement to match)
+- Live workspace: select, start, stop, suspend nodes, start all and stop all, snapshots, console text.
+- Regex builder: real RegExp engine with highlighting, match list, replace, token explanations, library, history and code generation.
+- Animation player: play, scrub and easing controls.
+- Deploy picker: six target cards with detail panels linking to each flow.
+- Settings and Preferences: vertical tab panels; the dark switch drives the theme.
+- Install and deploy takeovers (success and failure) are full-screen animated sequences with a Replay button.
+- Public docs site lives in `site/` and is published with GitHub Pages (`.github/workflows/pages.yml`).

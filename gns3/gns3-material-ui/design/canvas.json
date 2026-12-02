@@ -253,7 +253,7 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "Deployment app: First-run server",
+   "title": "Deployment app: Server setup",
    "page": "setup",
    "is_interactive": true,
    "expand": "fill"
