@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:Roboto,system-ui,sans-serif}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</helmet>
+<div style="{{themeVars}};font-family:Roboto,system-ui,sans-serif;background:var(--bg);color:var(--on);min-height:900px;display:flex;flex-wrap:nowrap">
+  <nav aria-label="Main" style="width:88px;flex:none;background:var(--s1);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:16px">
+    <sc-for list="{{rail}}" as="it" hint-placeholder-count="4">
+      <a href="{{it.href}}" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:80px;min-height:56px;font-size:12px;font-weight:500;color:{{it.color}}">
+        <span style="width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:{{it.pill}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"/></svg></span>{{it.label}}
+      </a>
+    </sc-for>
+  </nav>
+  <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="min-height:72px;display:flex;align-items:center;gap:16px;padding:12px 32px;flex-wrap:wrap">
+      <h1 style="margin:0;font-size:28px;font-weight:400;flex:1;min-width:200px">Settings</h1>
+      <label style="display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:24px;background:var(--s3);min-width:260px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search" aria-label="Search" style="border:0;outline:0;background:transparent;color:var(--on);font:inherit;font-size:14px;width:100%"></label>
+      <button style="height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--pri);color:var(--onpri);font-size:14px;font-weight:500;cursor:pointer">Save changes</button>
+    </header>
+    <div style="padding:8px 32px 32px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1 1 240px;max-width:300px;display:flex;flex-direction:column;gap:4px">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><span style="display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;font-size:14px;font-weight:500;background:{{c.bg}};color:{{c.fg}}">{{c.name}}</span></sc-for>
+      </div>
+      <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:12px 20px;border-radius:16px;background:var(--s1);border:1px solid var(--line)">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">{{r.name}}</span><span style="font-size:13px;color:var(--on2)">{{r.sub}}</span></span>
+            <span style="flex:none;width:52px;height:32px;border-radius:16px;background:{{r.bg}};position:relative"><span style="position:absolute;top:4px;left:{{r.left}}px;width:24px;height:24px;border-radius:50%;background:{{r.knob}}"></span></span>
+          </div>
+        </sc-for>
+        <label style="display:flex;flex-direction:column;gap:4px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2)"><span style="font-size:12px;color:var(--on2)">Projects folder</span><span style="font-size:15px">Chosen here and kept in Git</span></label>
+        <label style="display:flex;flex-direction:column;gap:4px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2)"><span style="font-size:12px;color:var(--on2)">GNS3 server</span><span style="font-size:15px">http://127.0.0.1:3080</span></label>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B6B7A","options":["#0B6B7A","#3F51B5","#8A4DBC","#B3541E"],"section":"Theme"},"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,'0')).join('')};
+    const dark=this.props.dark??false, ac=this.props.accent??'#0B6B7A';
+    const T=dark?{bg:'#0F1415',s1:'#161C1E',s2:'#1D2528',s3:'#262F32',on:'#E1E8EA',on2:'#B4C0C4',line:'#3A4549',pri:mix(ac,'#ffffff',.55),onpri:'#0A1A1D',pc:mix(ac,'#0F1415',.45),onpc:'#E8F6F8',ok:'#7BD88F',warn:'#F2C14E',dot:'#2C373B'}
+      :{bg:'#F5FAFB',s1:'#EDF3F4',s2:'#E5ECEE',s3:'#DCE5E7',on:'#171D1E',on2:'#3F484B',line:'#BAC5C8',pri:ac,onpri:'#FFFFFF',pc:mix(ac,'#ffffff',.82),onpc:mix(ac,'#000000',.6),ok:'#1B7F3B',warn:'#8A5A00',dot:'#C3CED1'};
+    const themeVars=Object.entries(T).map(([k,v])=>`--${k}:${v}`).join(';');
+    const act='Settings';
+    const rail=[['Workspace','Main.dc.html','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],['Projects','Projects.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Library','Library.dc.html','M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'],['Settings','Settings.dc.html','M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M14 4v4M8 10v4M16 16v4']].map(([label,href,d])=>({label,href,d,color:label===act?T.on:T.on2,pill:label===act?T.pc:'transparent'}));
+    const cats=['General','Servers','Appearance','Console','Packet capture','Sound'].map((name,i)=>({name,bg:i===0?T.pc:'transparent',fg:i===0?T.onpc:T.on}));
+    const rows=[['Launch local server on start','Starts a bundled gns3-server when the app opens',1],['Dark theme','Follows the Tweaks theme switch',dark?1:0],['Sound effects','Click and status sounds, with an off switch',0],['Check for updates','Accepted releases update the installed app',1],['Open last project','Reopen the previous topology on start',1],['Confirm before stopping all nodes','Ask first when stopping a running lab',1]].map(([name,sub,on])=>({name,sub,bg:on?T.pri:T.s3,left:on?24:4,knob:on?T.onpri:T.on2}));
+    return {themeVars,rail,cats,rows};
+  }
+}
+</script>
+</body>
+</html>

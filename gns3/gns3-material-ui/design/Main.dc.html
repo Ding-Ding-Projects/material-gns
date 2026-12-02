@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:Roboto,system-ui,sans-serif}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</helmet>
+<div style="{{themeVars}};font-family:Roboto,system-ui,sans-serif;background:var(--bg);color:var(--on);min-height:900px;display:flex;flex-direction:column">
+  <header style="height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--s1);border-bottom:1px solid var(--line);flex-wrap:wrap">
+    <div style="font-size:20px;font-weight:500;letter-spacing:.2px">Campus-Core-Lab</div>
+    <div style="display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);font-size:13px;color:var(--on2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite"></span>Local server connected</div>
+    <div style="flex:1;min-width:16px"></div>
+    <label style="display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:var(--s3);min-width:220px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search nodes, links, ports" aria-label="Search the topology" style="border:0;outline:0;background:transparent;color:var(--on);font:inherit;font-size:14px;width:100%"></label>
+    <button style="height:44px;padding:0 24px;border-radius:22px;border:0;background:var(--pri);color:var(--onpri);font-size:14px;font-weight:500;cursor:pointer">Start all</button>
+    <button style="height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--on);font-size:14px;font-weight:500;cursor:pointer">Stop all</button>
+    <button style="height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--pc);color:var(--onpc);font-size:14px;font-weight:500;cursor:pointer">Snapshot</button>
+  </header>
+  <div style="display:flex;flex:1;flex-wrap:nowrap;min-height:0">
+    <nav aria-label="Main" style="width:88px;flex:none;background:var(--s1);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:16px">
+      <sc-for list="{{rail}}" as="it" hint-placeholder-count="4">
+        <a href="{{it.href}}" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:80px;min-height:56px;font-size:12px;font-weight:500;color:{{it.color}}">
+          <span style="width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:{{it.pill}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"/></svg></span>{{it.label}}
+        </a>
+      </sc-for>
+    </nav>
+    <aside aria-label="Devices" style="width:272px;flex:none;background:var(--s1);border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:12px;font-weight:500;letter-spacing:.8px;color:var(--on2)">DEVICES</div>
+      <sc-for list="{{devices}}" as="d" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 12px;border-radius:12px;background:var(--s2)">
+          <span style="width:36px;height:36px;border-radius:10px;background:var(--pc);color:var(--onpc);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{d.tag}}</span>
+          <span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500">{{d.name}}</span><span style="font-size:12px;color:var(--on2)">{{d.sub}}</span></span>
+        </div>
+      </sc-for>
+      <button style="margin-top:8px;height:44px;border-radius:22px;border:1px dashed var(--line);background:transparent;color:var(--pri);font-size:14px;font-weight:500;cursor:pointer">New template</button>
+    </aside>
+    <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div style="position:relative;flex:1;min-height:520px;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:24px 24px">
+        <svg width="900" height="620" style="position:absolute;left:0;top:0" aria-hidden="true">
+          <sc-for list="{{links}}" as="l" hint-placeholder-count="9">
+            <line x1="{{l.x1}}" y1="{{l.y1}}" x2="{{l.x2}}" y2="{{l.y2}}" stroke="{{l.c}}" stroke-width="2.5" stroke-linecap="round"/>
+          </sc-for>
+        </svg>
+        <sc-for list="{{nodes}}" as="n" hint-placeholder-count="10">
+          <div style="position:absolute;left:{{n.left}}px;top:{{n.top}}px;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:rise .5s both">
+            <div style="position:relative;width:64px;height:64px;border-radius:20px;background:{{n.bg}};color:{{n.fg}};display:flex;align-items:center;justify-content:center;box-shadow:{{n.ring}}">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"/></svg>
+              <span style="position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:{{n.dot}};border:2px solid var(--bg)"></span>
+            </div>
+            <span style="font-size:12px;font-weight:500;padding:2px 8px;border-radius:8px;background:var(--s3)">{{n.label}}</span>
+          </div>
+        </sc-for>
+        <button style="position:absolute;right:24px;bottom:24px;height:56px;padding:0 24px 0 18px;border-radius:16px;border:0;background:var(--pc);color:var(--onpc);display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Add link</button>
+      </div>
+      <section aria-label="Console" style="height:208px;flex:none;background:var(--s1);border-top:1px solid var(--line);display:flex;flex-direction:column">
+        <div style="display:flex;gap:4px;padding:8px 12px 0;border-bottom:1px solid var(--line)">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+            <span style="padding:10px 16px;font-size:14px;font-weight:500;color:{{t.c}};border-bottom:3px solid {{t.b}}">{{t.name}}</span>
+          </sc-for>
+        </div>
+        <pre style="margin:0;padding:12px 16px;font-family:'Roboto Mono',monospace;font-size:13px;line-height:1.55;color:var(--on);overflow:auto;flex:1">R1#show ip interface brief
+Interface        IP-Address      Status   Protocol
+Gi0/0            10.0.12.1       up       up
+Gi0/1            10.0.13.1       up       up
+Lo0              1.1.1.1         up       up
+R1#</pre>
+      </section>
+    </main>
+    <aside aria-label="Properties" style="width:320px;flex:none;background:var(--s1);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px"><span style="width:48px;height:48px;border-radius:14px;background:var(--pc);color:var(--onpc);display:flex;align-items:center;justify-content:center;font-weight:700">R1</span><span style="display:flex;flex-direction:column"><span style="font-size:18px;font-weight:500">R1</span><span style="font-size:13px;color:var(--on2)">Cisco 7200, running</span></span></div>
+      <sc-for list="{{fields}}" as="f" hint-placeholder-count="4">
+        <label style="display:flex;flex-direction:column;gap:4px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2)"><span style="font-size:12px;color:var(--on2)">{{f.k}}</span><span style="font-size:15px">{{f.v}}</span></label>
+      </sc-for>
+      <div style="font-size:12px;font-weight:500;letter-spacing:.8px;color:var(--on2)">PORTS</div>
+      <sc-for list="{{ports}}" as="p" hint-placeholder-count="3">
+        <div style="display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--s2);font-size:14px"><span>{{p.a}}</span><span style="color:var(--on2)">{{p.b}}</span></div>
+      </sc-for>
+      <div style="flex:1"></div>
+      <button style="height:48px;border-radius:24px;border:0;background:var(--pri);color:var(--onpri);font-size:15px;font-weight:500;cursor:pointer">Open console</button>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B6B7A","options":["#0B6B7A","#3F51B5","#8A4DBC","#B3541E"],"section":"Theme"},"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,'0')).join('')};
+    const dark=this.props.dark??false, ac=this.props.accent??'#0B6B7A';
+    const T=dark?{bg:'#0F1415',s1:'#161C1E',s2:'#1D2528',s3:'#262F32',on:'#E1E8EA',on2:'#B4C0C4',line:'#3A4549',pri:mix(ac,'#ffffff',.55),onpri:'#0A1A1D',pc:mix(ac,'#0F1415',.45),onpc:'#E8F6F8',ok:'#7BD88F',warn:'#F2C14E',dot:'#2C373B'}
+      :{bg:'#F5FAFB',s1:'#EDF3F4',s2:'#E5ECEE',s3:'#DCE5E7',on:'#171D1E',on2:'#3F484B',line:'#BAC5C8',pri:ac,onpri:'#FFFFFF',pc:mix(ac,'#ffffff',.82),onpc:mix(ac,'#000000',.6),ok:'#1B7F3B',warn:'#8A5A00',dot:'#C3CED1'};
+    const themeVars=Object.entries(T).map(([k,v])=>`--${k}:${v}`).join(';');
+    const act='Workspace';
+    const rail=[['Workspace','Main.dc.html','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],['Projects','Projects.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Library','Library.dc.html','M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'],['Settings','Settings.dc.html','M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M14 4v4M8 10v4M16 16v4']].map(([label,href,d])=>({label,href,d,color:label===act?T.on:T.on2,pill:label===act?T.pc:'transparent'}));
+    const kinds={router:{d:'M3 14h18v6H3zM7 14V9M17 14V9M7 9a5 5 0 0 1 10 0M7 17h.01M11 17h.01',bg:T.pc,fg:T.onpc},switch:{d:'M3 8h18v8H3zM7 12h.01M11 12h.01M15 12h.01M19 12h.01',bg:T.s3,fg:T.on},pc:{d:'M4 5h16v11H4zM9 20h6M12 16v4',bg:T.s3,fg:T.on},cloud:{d:'M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z',bg:T.s2,fg:T.on},fw:{d:'M3 5h18v14H3zM3 12h18M9 5v7M15 12v7',bg:T.s3,fg:T.on}};
+    const N=[['Internet','cloud',380,60,'run'],['FW1','fw',380,170,'run'],['R1','router',230,290,'run'],['R2','router',530,290,'run'],['SW1','switch',230,410,'run'],['SW2','switch',530,410,'run'],['PC1','pc',130,520,'stop'],['PC2','pc',330,520,'run'],['PC3','pc',430,520,'run'],['PC4','pc',630,520,'sus']];
+    const dotc={run:T.ok,stop:T.dot,sus:T.warn};
+    const nodes=N.map(([label,k,x,y,s])=>({label,left:x-38,top:y-32,bg:kinds[k].bg,fg:kinds[k].fg,d:kinds[k].d,dot:dotc[s],ring:label==='R1'?`0 0 0 3px ${T.pri}`:'none'}));
+    const pos=Object.fromEntries(N.map(n=>[n[0],n]));
+    const L=[['Internet','FW1'],['FW1','R1'],['FW1','R2'],['R1','R2'],['R1','SW1'],['R2','SW2'],['SW1','PC1'],['SW1','PC2'],['SW2','PC3'],['SW2','PC4']];
+    const links=L.map(([a,b])=>({x1:pos[a][2],y1:pos[a][3],x2:pos[b][2],y2:pos[b][3],c:T.ok}));
+    const devices=[['R','Cisco 7200','Dynamips router'],['SW','Ethernet switch','Built in'],['PC','VPCS','Virtual PC'],['FW','pfSense','QEMU appliance'],['LX','Alpine Linux','Docker container']].map(([tag,name,sub])=>({tag,name,sub}));
+    const tabs=['R1','SW1','Topology summary','Packet capture'].map((name,i)=>({name,c:i===0?T.pri:T.on2,b:i===0?T.pri:'transparent'}));
+    const fields=[['Name','R1'],['Memory','512 MiB'],['Adapters','4 x Gigabit Ethernet'],['Console','Telnet on port 5001']].map(([k,v])=>({k,v}));
+    const ports=[['Gi0/0','to SW1'],['Gi0/1','to R2'],['Gi0/2','to FW1'],['Gi0/3','free']].map(([a,b])=>({a,b}));
+    return {themeVars,rail,nodes,links,devices,tabs,fields,ports};
+  }
+}
+</script>
+</body>
+</html>
