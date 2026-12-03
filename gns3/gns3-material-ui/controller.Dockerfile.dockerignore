@@ -1,6 +1,10 @@
 **
 !ubridge/
 !ubridge/**
+!vpcs/
+!vpcs/**
+!dynamips/
+!dynamips/**
 !gns3-server/
 !gns3-server/requirements.txt
 !gns3-server/gns3server/

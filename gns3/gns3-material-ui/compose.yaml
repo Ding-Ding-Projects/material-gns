@@ -4,6 +4,9 @@ services:
       context: ..
       dockerfile: gns3-material-ui/controller.Dockerfile
     restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
     volumes:
       - controller-data:/home/gns3
     healthcheck:

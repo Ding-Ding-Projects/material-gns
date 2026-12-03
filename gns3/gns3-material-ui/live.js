@@ -137,7 +137,12 @@ function remove() {
 }
 function spot() {
   const box = $('canvas').getBoundingClientRect(), n = state.nodes.length;
-  return {x: Math.round(box.width / 2 - state.offset.x - 32 + (n % 5 - 2) * 110), y: Math.round(box.height / 2 - state.offset.y - 40 + (Math.floor(n / 5) % 4) * 100)};
+  // Try grid slots around the middle of the view until one is clear of every device.
+  for (let i = 0; i < 60; i++) {
+    const x = Math.round(box.width / 2 - state.offset.x - 32 + ((i % 5) - 2) * 110), y = Math.round(box.height / 2 - state.offset.y - 40 + (Math.floor(i / 5) - 1) * 100);
+    if (!state.nodes.some(other => Math.abs(other.x - x) < 90 && Math.abs(other.y - y) < 90)) return {x, y};
+  }
+  return {x: Math.round(box.width / 2 - state.offset.x - 32), y: Math.round(box.height / 2 - state.offset.y - 40 + n * 12)};
 }
 
 // ---------- Devices and templates

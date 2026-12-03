@@ -23,16 +23,17 @@ State at closeout (2026-12-03):
   https://material-gns.pages.dev/
 
 Not verified:
-- A real router. The owner must paste the app's public key into the router (Administration, System,
-  Authorized Keys) and press Test connection on the Router screen. Intended router: the owner's home
-  router (RT-BE88U, Asuswrt-Merlin).
-- Adding the router to a project (cloud node): needs uBridge on the GNS3 server; refused on the Windows test
-  computer.
-- Starting a device and the console panel: no VPCS program on the test computer.
-- The container image and deploy-ssh after this change; the Electron window after this change.
+- Real router readings. A hosted copy reaches the owner's home router (RT-BE88U, Asuswrt-Merlin) and is
+  refused until the owner pastes that copy's public key into the router (Administration, System,
+  Authorized Keys) and presses Test connection on the Router screen.
+- The Electron window after this change. Cloud nodes on Windows (needs uBridge and Npcap).
+
+Verified on the hosted Linux build (deploy-ssh, 64-bit ARM host): both images build and run; devices start;
+the console works; two virtual PCs ping across a lab switch; a virtual PC linked through a switch to the
+router node pings the real router. The controller image builds uBridge, VPCS and Dynamips from gns3/.
 
 Open items:
-1. Verify the four points above, on a Linux GNS3 server or the container image.
+1. Verify the points above; add host networking so lab devices sit directly on the home network.
 2. Remaining screens and requirements in gns3/gns3-material-ui/HANDOFF.md and ROADMAP.md.
 3. Republish the design canvas; site gaps named on its Docs page (QR authenticator pairing, logo customization).
 ```

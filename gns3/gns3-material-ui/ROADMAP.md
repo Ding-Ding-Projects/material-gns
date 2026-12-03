@@ -20,9 +20,9 @@ Ticks are honest: only finished work is checked. The design has not been reviewe
 - [ ] Workspace: topology canvas, drag and drop from devices, link drawing
   - [x] Live Workspace screen built to the Main board: projects, devices, drag, links, rename, node actions, delete, snapshots, ports, summary, search, phone layout. Checked in a browser against GNS3 2.2.61.
   - [ ] Drag a device from the list onto the canvas (today a click adds it), layers, notes, canvas text and images
-  - [ ] Start a device and use its console on a computer that has VPCS (not possible on the test computer)
+  - [x] Start devices and use the console: two virtual PCs pinged each other across a lab switch on the hosted Linux build
 - [ ] Docked panels with dockview
-- [ ] Console panel (WebSocket consoles, telnet and VNC fallbacks). WebSocket console written, not yet tried against a running device.
+- [ ] Console panel (WebSocket consoles, telnet and VNC fallbacks). WebSocket console works against running virtual PCs; telnet and VNC fallbacks are not built.
 - [ ] Rich text with TinyMCE
 - [ ] Regex builder, animation editor
 - [ ] Accounts (first account is owner), vocabulary JSON import, sound effects
@@ -42,7 +42,8 @@ Ticks are honest: only finished work is checked. The design has not been reviewe
 - [x] Read-only SSH link: key sign-in with a key made by the app, pinned host key, home network addresses only, fixed command list
 - [x] Router screen: identity, load, memory, temperature, uptime, addresses, devices, read-only console, guided connection steps
 - [x] Checks against a stand-in RT-BE88U on Asuswrt-Merlin 3006, including the checks failing when the read-only rule or the host key rule is broken on purpose
-- [ ] Connect to a real router (waits for the owner to paste the public key into the router)
-- [ ] Add the router to a project as a cloud node on a GNS3 server that has uBridge (refused on the Windows test computer)
-- [ ] Build and run the container image with the router link inside
+- [ ] Read a real router (the hosted build reaches it and is refused until the owner pastes the public key into the router)
+- [x] Add the router to a project as a cloud node: on the hosted Linux build a virtual PC pinged the real router through it
+- [ ] Put lab devices directly on the home network (host networking for the hosted controller)
+- [x] Build and run both container images through `deploy-ssh` (controller with uBridge, VPCS and Dynamips built from source)
 - [ ] Republish the hosted design canvas with the two new boards

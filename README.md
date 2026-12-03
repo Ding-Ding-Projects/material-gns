@@ -42,12 +42,12 @@ No password is asked for or stored. Only home network addresses are accepted.
 
 ![Router screen showing a connected router](evidence/workspace/merlin-router.png)
 
-The router captures above were taken against the stand-in test router in `gns3/gns3-material-ui/tests/fake-merlin.mjs`, which models an RT-BE88U on Asuswrt-Merlin 3006 with made-up addresses. The app has not yet been connected to a real router, because step 3 is done by the owner.
+The router captures above were taken against the stand-in test router in `gns3/gns3-material-ui/tests/fake-merlin.mjs`, which models an RT-BE88U on Asuswrt-Merlin 3006 with made-up addresses. A hosted copy reached a real router and was correctly refused until its key is pasted in (step 3 is done by the owner), so the readings themselves have only been seen against the stand-in.
 
-Adding the router to a project needs a GNS3 server that can bridge to a real network (uBridge, and Npcap on Windows). Without them the app shows the server's refusal.
+Adding the router to a project needs a GNS3 server that can bridge to a real network (uBridge, and Npcap on Windows). Without them the app shows the server's refusal. On the hosted Linux build this was checked end to end: a virtual PC linked through a lab switch to the router node pinged the real router.
 
 ## Host it over SSH
 
 Double-click `deploy-ssh.bat` to host the same interface on a Linux Docker engine. Enter a configured SSH alias or `user@hostname`. The workstation needs Node.js, the Docker CLI and OpenSSH. The SSH identity must already be trusted by both ends and able to run Docker on the target without an interactive password prompt. The local Docker daemon is unnecessary.
 
-The deployer builds a controller and workspace in a separate Compose project with persistent volumes for the controller and for the router connection. Remote provisioning has not been verified, including after this change to the container image. The web port binds to loopback on the host. The launcher prints a local browser URL after checking the page through an SSH tunnel. Keep the launcher open during use. Closing it disconnects the tunnel while the container continues running. Use the printed reconnect command to return to that same instance.
+The deployer builds a controller and workspace in a separate Compose project with persistent volumes for the controller and for the router connection. The controller image builds uBridge, VPCS and Dynamips from the source snapshots in `gns3/`. This was checked on a 64-bit ARM Linux host: devices start, the console works, and two virtual PCs ping each other across a lab switch. In this hosted form the lab reaches the home network through the container host, not as a device directly on it. The web port binds to loopback on the host. The launcher prints a local browser URL after checking the page through an SSH tunnel. Keep the launcher open during use. Closing it disconnects the tunnel while the container continues running. Use the printed reconnect command to return to that same instance.
