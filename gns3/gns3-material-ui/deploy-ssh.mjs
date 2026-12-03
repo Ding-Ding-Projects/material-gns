@@ -40,7 +40,7 @@ async function deploy() {
       try {
         const response = await fetch(url,{signal:AbortSignal.timeout(1500)});
         const version = await fetch(url+'v2/version',{signal:AbortSignal.timeout(1500)}).then(r=>r.json());
-        if (version.version && response.ok && (await response.text()).includes('id="map"')) {
+        if (version.version && response.ok && (await response.text()).includes('id="canvas"')) {
           console.log('Verified workspace:',url,'\nKeep this window open for tunnel access.');
           return;
         }

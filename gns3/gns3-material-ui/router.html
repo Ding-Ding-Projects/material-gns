@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'"><title>Asus Merlin router</title><link rel="stylesheet" href="app.css"></head><body>
+<!-- router navigation -->
+<main>
+<header class="top">
+ <div class="title"><h1 id="title">Asus router</h1><output class="sub" id="status" role="status">Reading the connection…</output></div>
+ <div class="grow"></div>
+ <button class="btn out hv" id="refresh" data-icon="refresh">Refresh</button>
+ <button class="ibtn hv" id="theme" data-icon="drop" data-size="20"></button>
+</header>
+<div class="split">
+ <section class="card pad side wider"><div class="stack">
+  <div class="head"><span class="big-tile" data-icon="router" data-size="36"></span><span class="two"><b id="model">Not connected</b><small id="firmware">Set up the connection on the right</small></span></div>
+  <div class="row" id="badges"></div>
+  <label class="field"><span data-icon="globe" data-size="20"></span><span class="two"><span>Address</span><span class="mono" id="address">Not set</span></span></label>
+  <label class="field"><span data-icon="key" data-size="20"></span><span class="two"><span>Signed in as</span><span id="user">Not set</span></span></label>
+  <label class="field"><span data-icon="lock" data-size="20"></span><span class="two"><span>Host key</span><span class="mono" id="hostkey" style="font-size:12px">Pinned on the first connection</span></span></label>
+  <div class="row"><a class="btn fill hv" href="live.html" data-icon="plus">Add to topology</a></div>
+  <div class="sub" style="line-height:1.5">This screen only reads. It never changes a router setting.</div>
+ </div></section>
+ <div class="col"><section class="card">
+  <div class="tabs" role="tablist"><button class="tab hv" role="tab" data-tab="overview">Overview</button><button class="tab hv" role="tab" data-tab="interfaces">Interfaces</button><button class="tab hv" role="tab" data-tab="devices">Devices</button><button class="tab hv" role="tab" data-tab="console">Console</button></div>
+  <div data-panel="overview" class="stack" style="padding:4px 12px 14px"><div class="gauges" id="gauges"></div><p class="sub" id="overview-note" style="margin:0">Added to a project, the router is a cloud node: the lab reaches the home network through the network card of the GNS3 server.</p></div>
+  <div data-panel="interfaces" class="stack" id="interfaces" style="padding:4px 12px 14px;gap:8px"></div>
+  <div data-panel="devices" class="stack" id="devices" style="padding:4px 12px 14px;gap:8px"></div>
+  <div data-panel="console" class="stack" style="padding:4px 12px 14px;gap:10px"><div class="row" id="commands" style="gap:6px"></div><pre class="out-pre mono" id="output" aria-live="polite">Choose a command.</pre><div class="sub" style="font-size:12px">Only these fixed read-only commands can run. There is no free text box.</div></div>
+ </section></div>
+ <section class="card pad side wider"><form class="stack" id="setup">
+  <div style="font-size:18px;font-weight:600">Connection</div>
+  <div class="step" id="step-1"><i>1</i><span class="two"><b>Enter the router address</b><small>Its home network address, the SSH port and the sign-in name</small></span></div>
+  <label class="field"><span class="two" style="flex:1"><span>Address</span><input class="mono" id="host" required inputmode="decimal" autocomplete="off"></span></label>
+  <div class="row" style="flex-wrap:nowrap"><label class="field" style="flex:1"><span class="two"><span>Port</span><input class="mono" id="port" required inputmode="numeric" value="22"></span></label><label class="field" style="flex:2"><span class="two"><span>Sign-in name</span><input id="username" required autocomplete="off" autocapitalize="none" spellcheck="false"></span></label></div>
+  <button class="btn tonal hv" data-icon="check">Save</button>
+  <div class="step" id="step-2"><i>2</i><span class="two"><b>Copy this app's public key</b><small>Made on this computer. The private half never leaves it.</small></span></div>
+  <label class="field" style="align-items:flex-start"><span class="two"><span>Public key</span><span class="mono key" id="key">Save the address first.</span></span></label>
+  <button class="btn tonal hv" id="copy" type="button" data-icon="copy"><span>Copy key</span></button>
+  <div class="step" id="step-3"><i>3</i><span class="two"><b>Paste it into the router</b><small>Router web page: Administration, System. Turn on SSH for the home network only, paste into Authorized Keys, then Apply. You do this part yourself.</small></span></div>
+  <div class="step" id="step-4"><i>4</i><span class="two"><b>Test the connection</b><small>The host key is pinned the first time</small></span></div>
+  <div class="row"><button class="btn out hv" id="test" type="button" data-icon="bolt">Test connection</button><button class="btn out hv" id="trust" type="button" hidden data-icon="shield">Trust new host key</button></div>
+  <div class="safe"><span data-icon="shield"></span>No password is asked for or stored.</div>
+ </form></section>
+</div>
+</main>
+<script src="shared.js"></script><script src="router-page.js"></script></body></html>

@@ -55,6 +55,13 @@
 "h": 900
 },
 {
+"id": "Merlin",
+"title": "Asus Merlin router",
+"page": "Core app",
+"w": 1440,
+"h": 900
+},
+{
 "id": "Prefs",
 "title": "Preferences",
 "page": "Dialogs and wizards",
@@ -470,6 +477,13 @@
 {
 "id": "MobileDialogs",
 "title": "Dialogs mobile",
+"page": "Mobile",
+"w": 390,
+"h": 844
+},
+{
+"id": "MobileMerlin",
+"title": "Asus Merlin router mobile",
 "page": "Mobile",
 "w": 390,
 "h": 844

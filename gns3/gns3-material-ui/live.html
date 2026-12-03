@@ -1,8 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"><title>GNS3 workspace</title><link rel="stylesheet" href="live.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'"><title>GNS3 workspace</title><link rel="stylesheet" href="app.css"></head><body>
 <!-- workspace navigation -->
-<main><header><div><small>GNS3 MATERIAL</small><h1>Workspace</h1><output id="status" role="status">Connecting to controller…</output></div><div class="commands"><button data-all="start">Start all</button><button data-all="stop">Stop all</button><button id="snapshot">Snapshot</button><button id="refresh">Refresh</button></div></header>
-<section class="tools"><label>Project <select id="projects"></select></label><form id="create"><input aria-label="New project name" maxlength="100" required placeholder="Project name"><button>Create project</button></form></section>
-<div class="layout"><section><h2>Devices</h2><label>Device name<input id="name" maxlength="100" placeholder="PC1"></label><label>Device type<select id="type"><option value="vpcs">Virtual PC</option><option value="ethernet_switch">Ethernet switch</option></select></label><button id="add">Add device</button></section>
-<section class="canvas"><h2>Topology</h2><svg id="map" viewBox="0 0 800 500" aria-label="Project topology"></svg><p id="summary"></p><form id="link"><label>From port<select id="from"></select></label><label>To port<select id="to"></select></label><button>Add link</button></form></section>
-<section><h2>Properties</h2><select id="nodes" aria-label="Selected node"></select><p id="details"></p><div id="actions"><button value="start">Start</button><button value="stop">Stop</button><button value="suspend">Suspend</button></div></section></div>
-</main><script src="live.js"></script></body></html>
+<main>
+<header class="top">
+ <div class="title"><h1 id="title">Workspace</h1><output class="sub" id="status" role="status">Connecting to controller…</output></div>
+ <span class="row">
+  <button class="btn tonal hv" id="pick" data-icon="folder">Projects</button>
+  <button class="btn fill hv" data-all="start" data-icon="play">Start all</button>
+  <button class="btn out hv" data-all="stop" data-icon="stop">Stop all</button>
+  <button class="btn tonal hv" id="snapshot" data-icon="cam"><span>Snapshot</span></button>
+ </span>
+ <div class="grow"></div>
+ <label class="search"><span data-icon="search"></span><input id="search" placeholder="Search" aria-label="Search devices and nodes"><a href="Regex.dc.html" aria-label="Open regex builder (sample screen)" data-icon="regex"></a></label>
+ <button class="ibtn hv" id="theme" data-icon="drop" data-size="20"></button>
+</header>
+<div class="split">
+ <section class="card side" id="library">
+  <div class="tabs" role="tablist"><button class="tab hv" role="tab" data-tab="devices">Devices</button><button class="tab hv" role="tab" data-tab="templates">Templates</button><button class="tab hv" role="tab" data-tab="layers">Layers</button></div>
+  <div data-panel="devices"><div class="chips" id="kinds"></div><div class="list" id="devices"></div></div>
+  <div data-panel="templates"><div class="list" id="templates"></div></div>
+  <div data-panel="layers"><p class="note">Layers are not built yet. Every node sits on one layer.</p></div>
+ </section>
+ <div class="col">
+  <div class="canvas" id="canvas">
+   <div id="world"><svg id="wires" width="1" height="1" aria-hidden="true"></svg></div>
+   <div class="empty" id="empty"></div>
+   <div class="toolbar" role="toolbar" aria-label="Topology tools">
+    <button class="ibtn hv on" id="tool-select" aria-label="Select and move" aria-pressed="true" data-icon="cursor" data-size="20"></button>
+    <button class="ibtn hv" id="tool-link" aria-label="Add link" aria-pressed="false" data-icon="link" data-size="20"></button>
+    <button class="ibtn hv" id="tool-delete" aria-label="Delete selected" data-icon="trash" data-size="20"></button>
+    <button class="ibtn hv" id="tool-fit" aria-label="Centre the topology" data-icon="refresh" data-size="20"></button>
+    <button class="ibtn" disabled aria-label="Add text (not built yet)" title="Not built yet" data-icon="text" data-size="20"></button>
+    <button class="ibtn" disabled aria-label="Add image (not built yet)" title="Not built yet" data-icon="image" data-size="20"></button>
+   </div>
+   <div class="count" id="count"></div>
+   <button class="fab hv" id="fab" data-icon="plus" data-size="24">Add device</button>
+  </div>
+  <section class="card dock" id="dock">
+   <div class="tabs" role="tablist"><button class="tab hv" role="tab" data-tab="console">Console</button><button class="tab hv" role="tab" data-tab="capture">Capture</button><button class="tab hv" role="tab" data-tab="summary">Topology summary</button></div>
+   <div data-panel="console" style="display:flex;flex-direction:column;flex:1;min-height:0"><pre class="mono" id="console" aria-live="polite"></pre><form id="send"><input class="mono" id="line" aria-label="Console input" placeholder="Type a command and press Enter" autocomplete="off" spellcheck="false"><button class="btn small tonal">Send</button></form></div>
+   <div data-panel="capture"><p class="note">Packet capture is not built yet.</p></div>
+   <div data-panel="summary" class="rows" id="summary"></div>
+  </section>
+ </div>
+ <section class="card side wide" id="inspector">
+  <div class="tabs" role="tablist"><button class="tab hv" role="tab" data-tab="properties">Properties</button><button class="tab hv" role="tab" data-tab="ports">Ports</button><button class="tab hv" role="tab" data-tab="notes">Notes</button></div>
+  <div data-panel="properties" class="props" id="properties"></div>
+  <div data-panel="ports" class="list" id="ports"></div>
+  <div data-panel="notes"><p class="note">Notes are not built yet.</p></div>
+ </section>
+</div>
+</main>
+<dialog id="projects" aria-labelledby="projects-title">
+ <h2 id="projects-title">Projects</h2>
+ <div class="stack">
+  <div class="list" id="project-list" style="padding:0;max-height:40vh;overflow:auto"></div>
+  <form id="create" class="row"><label class="field" style="flex:1"><span class="two"><span>New project name</span><input id="project-name" maxlength="100" required></span></label><button class="btn fill hv" data-icon="plus">Create</button></form>
+  <div class="row" style="justify-content:flex-end"><button class="btn plain out hv" id="projects-close" type="button">Close</button></div>
+ </div>
+</dialog>
+<script src="shared.js"></script><script src="live.js"></script></body></html>

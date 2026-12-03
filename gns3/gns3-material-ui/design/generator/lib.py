@@ -92,7 +92,7 @@ def links(L, w=900, h=640, col='var(--ok)'):
     ls = ''.join(f'<line x1="{a}" y1="{b}" x2="{c}" y2="{d}" stroke="{col}" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 9" style="animation:flow 1.4s linear infinite"/>' for a, b, c, d in L)
     return f'<svg width="{w}" height="{h}" style="position:absolute;left:0;top:0" aria-hidden="true">{ls}</svg>'
 
-NAV = [('Workspace','grid','Main.dc.html'),('Projects','folder','Projects.dc.html'),('Library','layers','Library.dc.html'),('Console','term','Console.dc.html'),('Tools','wand','Regex.dc.html'),('Deploy','rocket','Deploy.dc.html'),('Play','cube','Minecraft.dc.html'),('Settings','sliders','Settings.dc.html')]
+NAV = [('Workspace','grid','Main.dc.html'),('Projects','folder','Projects.dc.html'),('Library','layers','Library.dc.html'),('Console','term','Console.dc.html'),('Router','router','Merlin.dc.html'),('Tools','wand','Regex.dc.html'),('Deploy','rocket','Deploy.dc.html'),('Play','cube','Minecraft.dc.html'),('Settings','sliders','Settings.dc.html')]
 def rail(act):
     items = ''
     for n, i, h in NAV:
@@ -103,7 +103,7 @@ def top(title, sub='', extra=''):
     return f'''<header style="display:flex;align-items:center;gap:12px;padding:12px 16px 8px;flex-wrap:wrap">
 <div style="display:flex;flex-direction:column;min-width:180px"><h1 style="margin:0;font-size:26px;font-weight:600;letter-spacing:-.3px">{title}</h1><span style="font-size:13px;color:var(--on2)">{sub}</span></div>{extra}<div style="flex:1;min-width:8px"></div>
 <label style="display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 18px;border-radius:24px;background:var(--s2);border:1px solid var(--line);min-width:280px">{ic("search",18)}<input placeholder="Search" aria-label="Search" style="border:0;outline:0;background:transparent;color:var(--on);font:inherit;font-size:14px;flex:1;min-width:0"><a href="Regex.dc.html" aria-label="Open regex builder" style="width:36px;height:36px;border-radius:50%;background:var(--pc);color:var(--onpc);display:flex;align-items:center;justify-content:center">{ic("regex",18)}</a></label>
-{ibtn("sound","Sound effects on")}{ibtn("bell","Notifications")}<span style="display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 6px;border-radius:24px;background:var(--s2);border:1px solid var(--line)"><span style="width:36px;height:36px;border-radius:50%;background:var(--ter);color:var(--onter);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">S</span><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:13px;font-weight:500">Swiftie</span><span style="font-size:11px;color:var(--ter)">Owner</span></span></span>
+{ibtn("sound","Sound effects on")}{ibtn("bell","Notifications")}<span style="display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 6px;border-radius:24px;background:var(--s2);border:1px solid var(--line)"><span style="width:36px;height:36px;border-radius:50%;background:var(--ter);color:var(--onter);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">A</span><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:13px;font-weight:500">Alex</span><span style="font-size:11px;color:var(--ter)">Owner</span></span></span>
 </header>'''
 HEAD = '''<!doctype html>
 <html lang="en">

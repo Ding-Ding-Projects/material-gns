@@ -114,7 +114,7 @@ pages['Library'] = dict(title='Library', act='Library', body=bar('Library','New 
 # Settings
 pages['Settings'] = dict(title='Settings', act='Settings', body=bar('Settings','Save changes') + '''    <div style="padding:8px 32px 32px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
       <div style="flex:1 1 240px;max-width:300px;display:flex;flex-direction:column;gap:4px">
-        <sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><span style="display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;font-size:14px;font-weight:500;background:{{c.bg}};color:{{c.fg}}">{{c.name}}</span></sc-for>
+        <sc-for list="{{areas}}" as="c" hint-placeholder-count="6"><span style="display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;font-size:14px;font-weight:500;background:{{c.bg}};color:{{c.fg}}">{{c.name}}</span></sc-for>
       </div>
       <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
         <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
@@ -127,8 +127,8 @@ pages['Settings'] = dict(title='Settings', act='Settings', body=bar('Settings','
         <label style="display:flex;flex-direction:column;gap:4px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2)"><span style="font-size:12px;color:var(--on2)">GNS3 server</span><span style="font-size:15px">http://127.0.0.1:3080</span></label>
       </div>
     </div>
-''', js='''    const cats=['General','Servers','Appearance','Console','Packet capture','Sound'].map((name,i)=>({name,bg:i===0?T.pc:'transparent',fg:i===0?T.onpc:T.on}));
-    const rows=[['Launch local server on start','Starts a bundled gns3-server when the app opens',1],['Dark theme','Follows the Tweaks theme switch',dark?1:0],['Sound effects','Click and status sounds, with an off switch',0],['Check for updates','Accepted releases update the installed app',1],['Open last project','Reopen the previous topology on start',1],['Confirm before stopping all nodes','Ask first when stopping a running lab',1]].map(([name,sub,on])=>({name,sub,bg:on?T.pri:T.s3,left:on?24:4,knob:on?T.onpri:T.on2}));''', ret=',cats,rows')
+''', js='''    const areas=['General','Servers','Appearance','Console','Packet capture','Sound'].map((name,i)=>({name,bg:i===0?T.pc:'transparent',fg:i===0?T.onpc:T.on}));
+    const rows=[['Launch local server on start','Starts a bundled gns3-server when the app opens',1],['Dark theme','Follows the Tweaks theme switch',dark?1:0],['Sound effects','Click and status sounds, with an off switch',0],['Check for updates','Accepted releases update the installed app',1],['Open last project','Reopen the previous topology on start',1],['Confirm before stopping all nodes','Ask first when stopping a running lab',1]].map(([name,sub,on])=>({name,sub,bg:on?T.pri:T.s3,left:on?24:4,knob:on?T.onpri:T.on2}));''', ret=',areas,rows')
 
 for k, v in pages.items():
     html = HEAD % dict(title=v['title']) + v['body'] + TAIL % dict(act=v['act'], js=v['js'], ret=v['ret'])

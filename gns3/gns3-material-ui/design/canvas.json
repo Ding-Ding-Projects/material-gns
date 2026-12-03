@@ -112,6 +112,16 @@
    "is_interactive": true,
    "expand": "fill"
   },
+  "Merlin.dc.html": {
+   "x": 1520,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "Asus Merlin router",
+   "page": "core",
+   "is_interactive": true,
+   "expand": "fill"
+  },
   "Prefs.dc.html": {
    "x": 0,
    "y": 0,
@@ -692,8 +702,17 @@
    "page": "mobile",
    "is_interactive": true
   },
-  "MobileDeploySuccess.dc.html": {
+  "MobileMerlin.dc.html": {
    "x": 1880,
+   "y": 2728,
+   "w": 390,
+   "h": 844,
+   "title": "Asus Merlin router mobile",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileDeploySuccess.dc.html": {
+   "x": 2350,
    "y": 2728,
    "w": 390,
    "h": 844,
@@ -709,6 +728,7 @@
   "NodeProps.dc.html",
   "Console.dc.html",
   "Infra.dc.html",
+  "Merlin.dc.html",
   "Prefs.dc.html",
   "ApplWiz3.dc.html",
   "ApplWiz4.dc.html",
@@ -769,13 +789,14 @@
   "MobileInstallFail.dc.html",
   "MobileDocs.dc.html",
   "MobileDialogs.dc.html",
+  "MobileMerlin.dc.html",
   "MobileDeploySuccess.dc.html"
  ],
  "notes": {
   "core_t0": {
    "x": 0,
    "y": -300,
-   "text": "Workspace, projects, library, node dialog, console and capture, snapshots and servers",
+   "text": "Workspace, projects, library, node dialog, console and capture, snapshots and servers, real Asus Merlin router",
    "kind": "title1",
    "maxW": 7520,
    "page": "core"
@@ -783,9 +804,9 @@
   "core_t1420": {
    "x": 0,
    "y": 1120,
-   "text": "Workspace, projects, library, node dialog, console and capture, snapshots and servers",
+   "text": "Workspace, projects, library, node dialog, console and capture, snapshots and servers, real Asus Merlin router",
    "kind": "title1",
-   "maxW": 1440,
+   "maxW": 2960,
    "page": "core"
   },
   "core_s": {
@@ -969,7 +990,7 @@
    "y": 2428,
    "text": "Phone frames for every screen",
    "kind": "title1",
-   "maxW": 2270,
+   "maxW": 2740,
    "page": "mobile"
   },
   "mobile_s": {

@@ -2,8 +2,8 @@
 
 Ticks are honest: only finished work is checked. The design has not been reviewed visually by a person yet; expect polish fixes.
 
-## Design (67 artboards on 10 canvas pages)
-- [x] Core app: workspace, projects, library, node properties, console and capture, snapshots and servers
+## Design (69 artboards on 10 canvas pages)
+- [x] Core app: workspace, projects, library, node properties, console and capture, snapshots and servers, real Asus router
 - [x] Dialogs and wizards: preferences, appliance wizard steps 3 and 4, symbol picker, project export, idle-PC finder, link filters, new template, diagnostics, start capture
 - [x] Tools: regex builder (create, test, debug, use, library, GREP, history), animation editor
 - [x] Account and settings: first owner account, first-run setup with vocabulary JSON drop and profile folder in Git, first-run server step, settings, hosted login, Tailscale login page
@@ -18,8 +18,11 @@ Ticks are honest: only finished work is checked. The design has not been reviewe
 - [ ] Project scaffold (Electron, build.bat, build-installer.bat, Squirrel.Windows installer)
 - [ ] API client for gns3-server (projects, nodes, links, templates, snapshots, notifications WebSocket)
 - [ ] Workspace: topology canvas, drag and drop from devices, link drawing
+  - [x] Live Workspace screen built to the Main board: projects, devices, drag, links, rename, node actions, delete, snapshots, ports, summary, search, phone layout. Checked in a browser against GNS3 2.2.61.
+  - [ ] Drag a device from the list onto the canvas (today a click adds it), layers, notes, canvas text and images
+  - [ ] Start a device and use its console on a computer that has VPCS (not possible on the test computer)
 - [ ] Docked panels with dockview
-- [ ] Console panel (WebSocket consoles, telnet and VNC fallbacks)
+- [ ] Console panel (WebSocket consoles, telnet and VNC fallbacks). WebSocket console written, not yet tried against a running device.
 - [ ] Rich text with TinyMCE
 - [ ] Regex builder, animation editor
 - [ ] Accounts (first account is owner), vocabulary JSON import, sound effects
@@ -29,7 +32,17 @@ Ticks are honest: only finished work is checked. The design has not been reviewe
 - [ ] Minecraft server manager
 - [ ] Mobile layouts
 - [ ] Docs site (GitHub Pages) and phone-size PDF, release workflow, auto-update
-- [x] Compile the 67 source boards and serve the sample workspace through an authenticated SSH tunnel.
+- [x] Compile the source boards and serve the sample workspace through an authenticated SSH tunnel.
 
-- [x] Open all 67 built screens and verify two VPCS nodes, a link and a snapshot against GNS3 2.2.61.
+- [x] Open all built screens and verify two VPCS nodes, a link and a snapshot against GNS3 2.2.61.
 - [ ] Connect the remaining sample workflows to live services and verify design parity before SSH provisioning.
+
+## Real Asus router (Asuswrt-Merlin and stock firmware)
+- [x] Design boards: Asus Merlin router, desktop and phone
+- [x] Read-only SSH link: key sign-in with a key made by the app, pinned host key, home network addresses only, fixed command list
+- [x] Router screen: identity, load, memory, temperature, uptime, addresses, devices, read-only console, guided connection steps
+- [x] Checks against a stand-in RT-BE88U on Asuswrt-Merlin 3006, including the checks failing when the read-only rule or the host key rule is broken on purpose
+- [ ] Connect to a real router (waits for the owner to paste the public key into the router)
+- [ ] Add the router to a project as a cloud node on a GNS3 server that has uBridge (refused on the Windows test computer)
+- [ ] Build and run the container image with the router link inside
+- [ ] Republish the hosted design canvas with the two new boards

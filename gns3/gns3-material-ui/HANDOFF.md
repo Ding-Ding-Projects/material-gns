@@ -1,10 +1,10 @@
 # Handoff: implement the GNS3 Material UI
 
-Audience: the next agent implementing this design. The design now covers 67 artboards on 10 canvas pages; the desktop entry point and SSH-hosted sample workspace now exist.
+Audience: the next agent implementing this design. The design now covers 69 artboards on 10 canvas pages; the desktop entry point and SSH-hosted sample workspace now exist.
 
 ## What exists
 - Design canvas (editable): https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
-- Design source in `design/`: 67 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p9` hold the screens).
+- Design source in `design/`: 69 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p9` hold the screens).
 - Upstream sources, shallow snapshots, in sibling folders of `gns3/` (see `../SOURCES.md` for commits). `gns3-server` is the backend this app talks to.
 
 ## Decisions already made
@@ -37,7 +37,12 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 - Unfinished work stays visibly unfinished in the app and in ROADMAP.
 
 ## Not done yet
-- The live workspace supports project creation, nodes, links and snapshots. Console integration and installer packaging are pending. The root build and launch scripts produce the interactive sample interface.
+- The Workspace screen is built to the Main board and is live: projects, devices from the controller's templates, drag, links, rename, start, stop, suspend, reload, delete, snapshots, port list, topology summary, search, dark and light. Checked in a browser against GNS3 2.2.61 on Windows, where devices could be created and linked but not started (no VPCS program on that computer).
+- The console panel connects to a running device through a WebSocket bridge in `local-workspace.mjs`. It has not been tried against a running device.
+- The real Asus router screen (board `Merlin`, pages `router.html` and `router-page.js`, server module `router.mjs`) is built and checked against the stand-in router in `tests/fake-merlin.mjs`. It has not been connected to a real router: the owner has to paste the app's public key into the router first. Adding the router to a project makes a cloud node; that step needs uBridge on the GNS3 server and was refused on the Windows test computer, so it is unverified.
+- The container image now installs one package (`ssh2`) and keeps the router connection in a volume. The image has not been built or run since this change.
+- Layers, notes, packet capture, canvas text and images, sound, accounts, dockview panels, TinyMCE, installer packaging and every other screen are still not built. The other rail entries open the offline sample boards.
+- The hosted design canvas has not been republished with the two new boards (`Merlin`, `MobileMerlin`); the files in `design/` are current.
 - The design has not been visually reviewed by a person; some spacing and overflow fixes are likely. Fix in the generator and republish, or edit the canvas directly.
 
 ## Suggested first steps

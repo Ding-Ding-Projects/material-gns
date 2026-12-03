@@ -20,12 +20,16 @@ export async function build() {
     await writeFile(path.join(output,name),html);
   }
   await writeFile(path.join(output,'routes.js'),'const routes = '+JSON.stringify(Object.entries(canvas.boards).map(([file,b])=>[file,b.title || file]))+';');
-  for (const file of ['runtime.js','shell.css','Dockerfile','live.js','live.css','local-workspace.mjs']) await copyFile(path.join(root,file),path.join(output,file));
-  const board = await readFile(path.join(design,'Main.dc.html'),'utf8');
-  const rail = board.match(/<nav aria-label="Main"[\s\S]*?<\/nav>/)[0]
-    .replace('href="Main.dc.html"', 'href="live.html" aria-current="page"');
-  const workspace = (await readFile(path.join(root,'live.html'),'utf8')).replace('<!-- workspace navigation -->',rail);
-  await writeFile(path.join(output,'live.html'),workspace);
-  await writeFile(path.join(output,'index.html'),workspace);
+  for (const file of ['runtime.js','shell.css','Dockerfile','app.css','shared.js','live.js','router-page.js','local-workspace.mjs','router.mjs','package.json','package-lock.json']) await copyFile(path.join(root,file),path.join(output,file));
+  await copyFile(path.join(root,'..','..','site','fonts','Roboto.woff2'),path.join(output,'Roboto.woff2'));
+  // The live screens take their navigation rail from the boards, pointed at the real pages.
+  const live = {'Main.dc.html':'live.html','Merlin.dc.html':'router.html'};
+  for (const [board,page] of Object.entries(live)) {
+    let rail = (await readFile(path.join(design,board),'utf8')).match(/<nav aria-label="Main"[\s\S]*?<\/nav>/)[0];
+    for (const [from,to] of Object.entries(live)) rail = rail.replace('href="'+from+'"','href="'+to+'"'+(from===board?' aria-current="page"':''));
+    const marker = page === 'live.html' ? '<!-- workspace navigation -->' : '<!-- router navigation -->';
+    await writeFile(path.join(output,page),(await readFile(path.join(root,page),'utf8')).replace(marker,rail));
+  }
+  await copyFile(path.join(output,'live.html'),path.join(output,'index.html'));
 }
 if (path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await build();

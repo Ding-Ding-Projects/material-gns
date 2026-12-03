@@ -1,9 +1,10 @@
 # Renders a static snapshot of every board for the project site's Canvas page.
-# Usage: python3 snapshots.py <design dir> <output dir>
+# Usage: python snapshots.py <design dir> <output dir>
+# Set SNAPSHOT_BROWSER to a Chromium-based browser program to use it instead of the bundled one.
 import json, re, sys, os, pathlib
 from playwright.sync_api import sync_playwright
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-canvas = json.loads((src / 'canvas.json').read_text())
+canvas = json.loads((src / 'canvas.json').read_text(encoding='utf-8'))
 JS = r'''(code)=>{
  class DCLogic{constructor(){this.state={};this.props={}}setState(){}}
  const C=new Function('DCLogic',code+';return Component')(DCLogic);const c=new C();let v={};try{v=c.renderVals()}catch(e){}
@@ -17,10 +18,11 @@ JS = r'''(code)=>{
  while(n=w.nextNode()){if(n.nodeType===3){if(n.nodeValue.includes('{{'))n.nodeValue=sub(n.nodeValue)}else for(const a of [...n.attributes])if(a.value.includes('{{'))a.value=sub(a.value)}
 }'''
 with sync_playwright() as p:
-    b = p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {}), args=['--no-sandbox'])
+    exe = os.environ.get('SNAPSHOT_BROWSER') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)
+    b = p.chromium.launch(**({'executable_path': exe} if exe else {}), args=['--no-sandbox'])
     meta = []
     for k, bd in canvas['boards'].items():
-        html = (src / k).read_text()
+        html = (src / k).read_text(encoding='utf-8')
         code = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', html, re.S).group(1)
         body = re.search(r'<x-dc>(.*)</x-dc>', html, re.S).group(1)
         body = re.sub(r'</?helmet>', '', body).replace('https://fonts.googleapis.com', 'about:blank#')
@@ -35,5 +37,5 @@ with sync_playwright() as p:
     b.close()
 order = {g['name']: i for i, g in enumerate(canvas['pages'])}
 meta.sort(key=lambda m: (order.get(m['page'], 99), canvas['order'].index(m['id'] + '.dc.html') if m['id'] + '.dc.html' in canvas['order'] else 0))
-(out / 'boards.json').write_text(json.dumps({'pages': [g['name'] for g in canvas['pages']], 'boards': meta}, indent=0))
+(out / 'boards.json').write_text(json.dumps({'pages': [g['name'] for g in canvas['pages']], 'boards': meta}, indent=0), encoding='utf-8')
 print(len(meta), 'snapshots')

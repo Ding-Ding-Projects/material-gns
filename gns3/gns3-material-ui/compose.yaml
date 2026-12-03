@@ -18,8 +18,11 @@ services:
       GNS3_HOSTED: "1"
     ports:
       - "127.0.0.1::8080"
+    volumes:
+      - workspace-data:/data
     depends_on:
       controller:
         condition: service_healthy
 volumes:
   controller-data:
+  workspace-data:
