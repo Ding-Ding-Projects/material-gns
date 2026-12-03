@@ -1,0 +1,25 @@
+services:
+  controller:
+    build:
+      context: ..
+      dockerfile: gns3-material-ui/controller.Dockerfile
+    restart: unless-stopped
+    volumes:
+      - controller-data:/home/gns3
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3080/v2/version', timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  workspace:
+    build: ./dist
+    restart: unless-stopped
+    environment:
+      GNS3_HOSTED: "1"
+    ports:
+      - "127.0.0.1::8080"
+    depends_on:
+      controller:
+        condition: service_healthy
+volumes:
+  controller-data:

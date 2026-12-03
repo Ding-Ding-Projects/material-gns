@@ -1,6 +1,6 @@
 # Handoff: implement the GNS3 Material UI
 
-Audience: the next agent implementing this design. The design now covers 67 artboards on 10 canvas pages; the app is not started.
+Audience: the next agent implementing this design. The design now covers 67 artboards on 10 canvas pages; the desktop entry point and SSH-hosted sample workspace now exist.
 
 ## What exists
 - Design canvas (editable): https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
@@ -37,7 +37,7 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 - Unfinished work stays visibly unfinished in the app and in ROADMAP.
 
 ## Not done yet
-- No code, no build scripts, no CI.
+- The live workspace supports project creation, nodes, links and snapshots. Console integration and installer packaging are pending. The root build and launch scripts produce the interactive sample interface.
 - The design has not been visually reviewed by a person; some spacing and overflow fixes are likely. Fix in the generator and republish, or edit the canvas directly.
 
 ## Suggested first steps

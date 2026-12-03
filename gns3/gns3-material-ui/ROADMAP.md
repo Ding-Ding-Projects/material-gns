@@ -29,3 +29,7 @@ Ticks are honest: only finished work is checked. The design has not been reviewe
 - [ ] Minecraft server manager
 - [ ] Mobile layouts
 - [ ] Docs site (GitHub Pages) and phone-size PDF, release workflow, auto-update
+- [x] Compile the 67 source boards and serve the sample workspace through an authenticated SSH tunnel.
+
+- [x] Open all 67 built screens and verify two VPCS nodes, a link and a snapshot against GNS3 2.2.61.
+- [ ] Connect the remaining sample workflows to live services and verify design parity before SSH provisioning.

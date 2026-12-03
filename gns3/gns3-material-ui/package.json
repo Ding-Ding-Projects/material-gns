@@ -1,0 +1,12 @@
+{
+  "name": "gns3-material-ui",
+  "version": "0.1.0",
+  "private": true,
+  "main": "desktop.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "deploy:ssh": "node deploy-ssh.mjs"
+  },
+  "devDependencies": {"electron": "45.6.0"}
+}
