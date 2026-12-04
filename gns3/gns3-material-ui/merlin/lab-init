@@ -60,6 +60,9 @@ if [ -f /lab/pending-lan ]; then
     nvram set lan_ipaddr="$lan"; nvram set lan_ipaddr_rt="$lan"
     nvram set dhcp_start="$net.100"; nvram set dhcp_end="$net.199"
     nvram set sshd_enable=2; nvram set sshd_pass=0
+    # This model can turn any port into the WAN port when the WAN cable is pulled.
+    # In a lab the ports must stay where the topology shows them.
+    nvram set autowan_enable=0
     nvram commit
     rm -f /lab/pending-lan; sync
     echo "lab-init: lab settings applied, restarting once" > /dev/ttyAMA0

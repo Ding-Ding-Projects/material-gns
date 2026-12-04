@@ -17,7 +17,11 @@ State at closeout (2026-12-03):
   the repository) runs as a QEMU machine: its own init, web server, DHCP and DNS server, firewall, NAT and SSH
   server. "Home lab" in the workspace builds Internet, Merlin-router, Home-switch, Brothers-computer and
   Router-manager with their links. The Material Asus Router app sits on the lab's home network.
-- `npm test` in gns3/gns3-material-ui runs 8 checks (router link and home lab) against stand-ins; all pass.
+- Brother madness meter (madness() in home-lab.mjs, mood-* classes in app.css): a live 0 to 100 score on
+  Brothers-computer from real probes, with animation by level. The firmware's own web page opens through a
+  pass-through (startRouterWeb) that presents the router's address. The lab turns off the firmware's
+  automatic WAN port detection.
+- `npm test` in gns3/gns3-material-ui runs 9 checks (router link and home lab) against stand-ins; all pass.
 - Captures: evidence/workspace/ and evidence/home-lab/.
 - Design canvas: https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz (not republished with the four new boards)
 - Hosting of the project site: GitHub Pages https://ding-ding-projects.github.io/material-gns/ and Cloudflare
@@ -30,7 +34,7 @@ and devices.
 
 Not verified:
 - A settings change through the manager's own unlock steps (it starts read-only by design).
-- The firmware's own web page (no password is set; it is reachable only inside the lab network). Wi-Fi.
+- Signing in to the firmware's own web page (the sign-in page opens; the lab sets no router password). Wi-Fi.
 - Real router readings on the Router screen: the owner has to paste that screen's public key into the router.
 - The Electron window after these changes. Cloud nodes on Windows (needs uBridge and Npcap).
 

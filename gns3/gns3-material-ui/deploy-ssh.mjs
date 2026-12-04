@@ -29,10 +29,12 @@ async function deploy() {
   const compose = ['compose','--project-name',name,'--file','compose.yaml',...(homeLab?['--file','compose.home-lab.yaml']:[])];
   const local = await availablePort();
   const managerLocal = homeLab ? await availablePort() : 0;
+  const routerWebLocal = homeLab ? await availablePort() : 0;
   if (homeLab) {
     // The lab router is a virtual machine: the server may use the host's hypervisor device.
     env.KVM_GID = execFileSync('ssh',['-o','BatchMode=yes',target,'stat -c %g /dev/kvm'],{encoding:'utf8'}).trim();
     env.LAB_MANAGER_URL = 'http://127.0.0.1:'+managerLocal+'/';
+    env.LAB_ROUTER_WEB_URL = 'http://127.0.0.1:'+routerWebLocal+'/';
   }
   console.log('Deployment name:',name);
   execFileSync('docker',[...compose,'up','--build','--detach','--wait','--wait-timeout','300'],{cwd:root,env,stdio:'inherit'});
@@ -44,7 +46,10 @@ async function deploy() {
     const managerPort = /^127\.0\.0\.1:(\d+)$/.exec(execFileSync('docker',[...compose,'port','router-manager','8790'],{cwd:root,env,encoding:'utf8'}).trim())?.[1];
     if (!managerPort) throw Error('Unexpected published port for the router manager of '+name);
     forward.splice(-1,0,'-L',`127.0.0.1:${managerLocal}:127.0.0.1:${managerPort}`);
-    console.log('Router manager for the lab: '+env.LAB_MANAGER_URL);
+    const webPort = /^127\.0\.0\.1:(\d+)$/.exec(execFileSync('docker',[...compose,'port','workspace','8081'],{cwd:root,env,encoding:'utf8'}).trim())?.[1];
+    if (!webPort) throw Error('Unexpected published port for the router web page of '+name);
+    forward.splice(-1,0,'-L',`127.0.0.1:${routerWebLocal}:127.0.0.1:${webPort}`);
+    console.log('Router manager for the lab: '+env.LAB_MANAGER_URL+'\nThe lab router\'s own web page: '+env.LAB_ROUTER_WEB_URL);
   }
   console.log('Hosted instance:',name,'\nReconnect with: ssh '+forward.join(' '));
   const tunnel = spawn('ssh',forward,{stdio:'inherit'});

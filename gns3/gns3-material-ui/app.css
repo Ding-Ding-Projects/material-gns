@@ -118,6 +118,30 @@ dialog h2{margin:0 0 12px;font-size:22px;font-weight:600}
 .safe{padding:12px 14px;border-radius:16px;background:var(--okc);color:var(--ok);font-size:13px;display:flex;gap:8px;align-items:center}
 .big-tile{position:relative;width:72px;height:72px;flex:none;border-radius:24px;background:var(--tc);color:var(--ter);display:flex;align-items:center;justify-content:center;animation:float 4s infinite}
 
+/* Brother madness meter */
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 22px 2px var(--ok)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes rage{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-4px,2px) rotate(-6deg)}40%{transform:translate(4px,-2px) rotate(6deg)}60%{transform:translate(-3px,-2px) rotate(-4deg)}80%{transform:translate(3px,2px) rotate(4deg)}}
+@keyframes blast{from{transform:scale(1);opacity:.85}to{transform:scale(3.4);opacity:0}}
+@keyframes alarm{0%,100%{background:var(--err)}50%{background:#ffb300}}
+@keyframes warflash{0%,100%{box-shadow:inset 0 0 0 0 transparent}50%{box-shadow:inset 0 0 90px 0 rgba(255,60,40,.35)}}
+.mood-badge{position:absolute;left:-8px;top:-10px;min-width:26px;height:22px;padding:0 6px;border-radius:11px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--ok);color:#06210f;border:2px solid var(--bg)}
+.mood-ring{position:absolute;inset:0;border-radius:22px;border:3px solid var(--err);pointer-events:none;animation:blast 1.1s ease-out infinite}
+.mood-ring.late{animation-delay:.55s}
+.node.mood-asleep .tile{opacity:.6}.node.mood-asleep .mood-badge{background:var(--s3);color:var(--on2)}
+.node.mood-calm .tile{animation:breathe 3s ease-in-out infinite}
+.node.mood-annoyed .tile{animation:wobble .9s ease-in-out infinite;background:var(--warnc,#4a3a12);color:var(--warn)}.node.mood-annoyed .mood-badge{background:var(--warn);color:#2a1c00}
+.node.mood-mad .tile{animation:shake .5s linear infinite;background:var(--errc,#4a1f1f);color:var(--err)}.node.mood-mad .mood-badge{background:var(--err);color:#fff}
+.node.mood-furious .tile{animation:rage .32s linear infinite;background:var(--err);color:#fff}.node.mood-furious .mood-badge{background:var(--err);color:#fff}
+.node.mood-nuclear .tile{animation:rage .16s linear infinite,alarm .4s linear infinite;color:#fff}.node.mood-nuclear .mood-badge{animation:alarm .4s linear infinite;color:#fff}
+.node.mood-nuclear .mood-ring{border-color:#ffb300;animation-duration:.7s}
+.canvas.war,#canvas.war{animation:warflash .8s ease-in-out infinite}
+.mood-card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:20px;background:var(--s2);border:1px solid var(--line)}
+.mood-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--on2)}.mood-top b{font-size:18px;color:var(--on)}
+.mood-bar{height:12px;border-radius:6px;background:var(--s3);overflow:hidden}.mood-fill{display:block;height:100%;border-radius:6px;background:var(--ok);transition:width .8s ease,background .4s}
+.mood-annoyed .mood-fill{background:var(--warn)}.mood-mad .mood-fill,.mood-furious .mood-fill{background:var(--err)}.mood-nuclear .mood-fill{animation:alarm .4s linear infinite}
+.mood-card.mood-nuclear,.mood-card.mood-furious{border-color:var(--err)}
+.mood-note{font-size:14px;font-weight:500}.mood-reason{font-size:12px;color:var(--on2);line-height:1.5}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Phones: one column, navigation along the bottom, nothing oversized. */
 @media(max-width:850px){

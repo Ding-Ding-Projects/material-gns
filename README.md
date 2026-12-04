@@ -52,7 +52,7 @@ The hosted build can run the official Asuswrt-Merlin firmware for the RT-BE88U a
 
 ![The home lab running in the workspace, with the Merlin router selected](evidence/home-lab/merlin-router-in-workspace.jpg)
 
-Host it with `deploy-ssh.bat user@host --home-lab`. The host must be 64-bit ARM Linux with Docker and `/dev/kvm` (it was built and checked on a Raspberry Pi 5), and one host holds one home lab. The deployer prints two addresses, both reached through its SSH tunnel: the workspace and the router manager.
+Host it with `deploy-ssh.bat user@host --home-lab`. The host must be 64-bit ARM Linux with Docker and `/dev/kvm` (it was built and checked on a Raspberry Pi 5), and one host holds one home lab. The deployer prints three addresses, all reached through its SSH tunnel: the workspace, the router manager and the firmware's own web page. The router manager is the Material Asus Router app running as its own container on the lab's home network.
 
 1. Open or create a project and choose **Home lab** in Devices. It adds Internet, Merlin-router, Home-switch, Brothers-computer and Router-manager, and links them.
 2. Press **Start all**. The router needs about four minutes the first time (the firmware's own first start, then one restart with the lab settings) and about two minutes after that. Brother's computer keeps asking for an address until the router answers.
@@ -63,18 +63,34 @@ Host it with `deploy-ssh.bat user@host --home-lab`. The host must be 64-bit ARM 
 | --- | --- |
 | ![Console of Brother's computer with ping replies](evidence/home-lab/brothers-computer-reaches-internet.jpg) | ![Material Asus Router showing RT-BE88U, Merlin](evidence/home-lab/router-manager-connected.jpg) |
 
+### Brother madness meter
+
+Brother's computer carries a live score from 0 to 100 on the canvas, and its properties show the meter with the reasons. The score is measured, not made up: every two seconds the workspace, which sits on the lab's home network, checks whether his computer is on, whether his cable and the router's internet cable are in, whether the router answers, and whether a name lookup gets through the router to the internet (a router without internet answers every name with itself, and the meter says so). Delay and packet loss set on his link count too. Trouble makes the score climb for as long as it lasts; it comes down slowly once things work again.
+
+The node shows it: a slow green glow when calm, a wobble when annoyed, shaking when mad, and at the top shock rings, alarm colours and a flashing canvas. With reduced motion switched on in the system, only the colours, the number and the words change.
+
+| Nuclear: the router's internet cable was pulled | The firmware's own sign-in page |
+| --- | --- |
+| ![Brother's computer at 100 with the meter card](evidence/home-lab/brother-madness-nuclear.jpg) | ![ASUS sign-in page for the RT-BE88U](evidence/home-lab/firmware-web-sign-in.jpg) |
+
+### The firmware's own web page
+
+The firmware's web management is left as it is. It only answers a browser that addresses it by the router's own address, so "Open the firmware's own web page" on the Merlin router goes through a pass-through in the workspace that presents that address and changes nothing else. The genuine sign-in page appears. The lab does not set a router password, so signing in needs one that you set yourself on the router's console; that step and the pages behind the sign-in have not been checked.
+
 What runs is the firmware's own software, unchanged: its init, web server, DHCP and DNS server, firewall and NAT rules, SSH server and settings tool. The firmware is downloaded from the Asuswrt-Merlin project's release files when the lab image is built and checked against its SHA-256. It is not stored in this repository.
 
 What differs from the hardware, plainly:
 
 - **Kernel and hardware.** The router's own kernel and its Broadcom drivers only run on the router. The lab machine uses a stock Debian kernel in a QEMU machine with the host's hypervisor. There are no Wi-Fi radios, no switch chip, no lights, no USB and no hardware acceleration, and the firmware's log says so about the ports it cannot find.
 - **Settings and flash.** The router keeps settings in a Broadcom kernel driver and in flash volumes. Here `merlin/nvram-shim.c` answers the same calls from files, and the flash volumes are ordinary folders. Settings and JFFS survive restarts of the device.
-- **Lab choices.** After the firmware's first start the lab sets the router address to 198.18.50.1, the address pool to .100 through .199, SSH to home network only with keys only, and marks the setup wizard as done. The firmware's own web page gets no password from this: it is reachable only inside the lab network, and it has not been walked through.
-- **Ports.** Adapter 0 is LAN 1, adapter 1 is WAN, adapters 2 and 3 are LAN 2 and LAN 3, which is how this model orders them.
+- **Lab choices.** After the firmware's first start the lab sets the router address to 198.18.50.1, the address pool to .100 through .199, SSH to home network only with keys only, marks the setup wizard as done, and turns off automatic WAN port detection (this model otherwise makes the LAN port its WAN port when the WAN cable is pulled, which rearranges the lab). The firmware's own web page gets no password from this.
+- **Ports.** Adapter 0 is WAN and adapters 1 to 3 are LAN 1 to 3, which is this model's fixed layout once automatic WAN port detection is off.
 
 Checked on the hosted build: the firmware starts and stays up; its WAN port gets an address from the lab's internet side; Brother's computer gets its address from the firmware's DHCP server, pings the router and reaches the internet through the firmware's NAT; the router manager signs in with its own key after the host key was compared with the router's own, and shows the model, the firmware version, the internet link, memory and the devices, including Brother's computer.
 
-Not checked: a settings change made through the manager's own unlock steps (the manager starts read-only by design), the firmware's own web page, and anything to do with Wi-Fi. Hosts that are not 64-bit ARM are not supported.
+Also checked: pulling the router's internet cable takes the meter to 100 within about twenty seconds and plugging it back brings it down again; the firmware's sign-in page opens in a browser.
+
+Not checked: a settings change made through the manager's own unlock steps (the manager starts read-only by design), signing in to the firmware's own web page, and anything to do with Wi-Fi. Hosts that are not 64-bit ARM are not supported.
 
 ## Host it over SSH
 

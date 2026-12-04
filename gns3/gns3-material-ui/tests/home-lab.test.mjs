@@ -24,6 +24,7 @@ const server = http.createServer(async (req, res) => {
   const route = req.method + ' ' + req.url.replace('/v2', '');
   const node = fake.nodes.find(entry => route.endsWith('/nodes/' + entry.node_id));
   if (route === 'GET /templates') return send(200, fake.templates);
+  if (req.method === 'PUT' && route.startsWith('/templates/')) return send(200, data);
   if (route === 'POST /templates') { fake.templates.push({...data, template_id: id(), builtin: false}); return send(201, fake.templates.at(-1)); }
   if (route === 'GET /compute/network/interfaces') return send(200, [{name: 'lo', ip_address: '127.0.0.1'}, {name: 'eth0', ip_address: '203.0.113.7'}, {name: 'eth1', ip_address: '198.18.50.11'}]);
   if (route === `GET /projects/${project}/nodes`) return send(200, fake.nodes);
@@ -63,7 +64,7 @@ test('builds the whole home lab with the right ports', async () => {
   assert.equal(byName('Router-manager').properties.ports_mapping[0].interface, 'eth1');
   assert.match(byName('Brothers-computer').properties.startup_script, /ip dhcp/);
   const ends = fake.links.map(link => link.nodes.map(end => `${fake.nodes.find(entry => entry.node_id === end.node_id).name}:${end.adapter_number}/${end.port_number}`).join(' - '));
-  assert.deepEqual(ends, ['Internet:0/0 - Merlin-router:1/0', 'Merlin-router:0/0 - Home-switch:0/0', 'Brothers-computer:0/0 - Home-switch:0/1', 'Router-manager:0/0 - Home-switch:0/2']);
+  assert.deepEqual(ends, ['Internet:0/0 - Merlin-router:0/0', 'Merlin-router:1/0 - Home-switch:0/0', 'Brothers-computer:0/0 - Home-switch:0/1', 'Router-manager:0/0 - Home-switch:0/2']);
   assert.equal(fake.templates.filter(entry => !entry.builtin).length, 2);
   await ensureTemplates();
   assert.equal(fake.templates.filter(entry => !entry.builtin).length, 2, 'templates are made once');
@@ -92,4 +93,25 @@ test('saves a public key through the router console, and only a public key', asy
   assert.equal(fake.typed, '', 'nothing was typed for a refused request');
   assert.deepEqual(await authorizeKey(project, router, key), {saved: true, address: labState().router});
   assert.ok(fake.typed.includes(`k='${key}'`) && fake.typed.includes('nvram commit'));
+});
+
+test('reads the madness target from the lab and moves the score fast up, slow down', async () => {
+  const {moodTarget, moodStep} = await import('../home-lab.mjs');
+  const pc = {node_id: 'b', name: 'Brothers-computer', node_type: 'vpcs', status: 'started'};
+  const router = {node_id: 'r', name: 'Merlin-router', node_type: 'qemu', status: 'started', properties: {kernel_image: 'merlin-vmlinuz'}};
+  const links = [{nodes: [{node_id: 'b', adapter_number: 0}, {node_id: 's', adapter_number: 0}]}, {nodes: [{node_id: 'r', adapter_number: 0}, {node_id: 'i', adapter_number: 0}]}];
+  const good = {web: 3, lookup: 20, captured: false};
+  assert.deepEqual(moodTarget([router], links, good), {present: false});
+  assert.equal(moodTarget([{...pc, status: 'stopped'}, router], links, good).asleep, true);
+  assert.equal(moodTarget([pc, router], links, good).target, 7);
+  assert.equal(moodTarget([pc, router], links, {web: 3, lookup: 900}).target, 45);
+  assert.equal(moodTarget([pc, router], links, {web: 3, lookup: null, captured: true}).target, 80);
+  assert.equal(moodTarget([pc, router], links, {web: null, lookup: null}).target, 90);
+  assert.equal(moodTarget([pc, {...router, status: 'stopped'}], links, good).target, 100);
+  assert.equal(moodTarget([pc, router], [links[0]], good).target, 100, 'no internet cable on the router');
+  assert.equal(moodTarget([pc, router], [links[1]], good).target, 100, 'his computer is unplugged');
+  assert.equal(moodTarget([pc, router], [{...links[0], filters: {delay: [100, 0], packet_loss: [10]}}, links[1]], good).target, 47);
+  assert.equal(moodStep(10, 100, 5), 40);
+  assert.equal(moodStep(100, 5, 5), 90);
+  assert.equal(moodStep(98, 100, 5), 100);
 });

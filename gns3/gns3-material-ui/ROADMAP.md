@@ -58,7 +58,10 @@ Ticks are honest: only finished work is checked. The design has not been reviewe
 - [x] Save one SSH public key on the lab router from the workspace; anything that is not a public key is refused
 - [x] Checks for the lab builder and the key route against a stand-in server, including the key check failing when the rule is broken on purpose
 - [ ] A settings change made through the manager's own unlock steps
-- [ ] The firmware's own web page (no password is set; reachable only inside the lab network)
+- [x] Brother madness meter: live score from real probes, shown on his computer with animation by level and as a meter with reasons; honours reduced motion
+- [x] The firmware's own web page opens in a browser, untouched, through a pass-through that presents the router's address
+- [x] The router manager runs as its own container on the lab's home network
+- [ ] Sign in to the firmware's own web page and use it (the lab sets no router password)
 - [ ] Wi-Fi, switch chip, lights and USB: the lab machine has none of them
 - [ ] Hosts that are not 64-bit ARM, and more than one home lab on a host
 - [ ] Open the lab router from the Windows desktop app (the home lab is part of the hosted build only)

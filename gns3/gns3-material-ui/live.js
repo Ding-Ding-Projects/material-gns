@@ -1,6 +1,6 @@
 // Live workspace: every value on this screen comes from the GNS3 controller.
 const state = {version:'', projects:[], projectId:new URLSearchParams(location.search).get('project') || localStorage.getItem('project') || '', nodes:[], links:[], templates:[],
-  selected:'', pickedLink:'', tool:'select', linkFrom:'', offset:{x:0,y:0}, kind:'all', router:{nodes:{}}, lab:{}, online:false, busy:false, dragging:false};
+  selected:'', pickedLink:'', tool:'select', linkFrom:'', offset:{x:0,y:0}, kind:'all', router:{nodes:{}}, lab:{}, mood:{}, online:false, busy:false, dragging:false};
 const KIND = {vpcs:'pc', cloud:'cloud', nat:'cloud', ethernet_switch:'switch', ethernet_hub:'switch', frame_relay_switch:'switch', atm_switch:'switch', dynamips:'router', iou:'router', qemu:'pc', docker:'pc', virtualbox:'pc', vmware:'pc'};
 const TYPE = {vpcs:'Virtual PC', cloud:'Cloud', nat:'NAT', ethernet_switch:'Ethernet switch', ethernet_hub:'Ethernet hub', frame_relay_switch:'Frame Relay switch', atm_switch:'ATM switch', dynamips:'Dynamips router', iou:'IOU device', qemu:'QEMU machine', docker:'Docker container', virtualbox:'VirtualBox machine', vmware:'VMware machine'};
 const STATUS = {started:['Running','var(--ok)'], suspended:['Suspended','var(--warn)'], stopped:['Stopped','var(--dot)']};
@@ -64,6 +64,7 @@ function draw() {
     world.append(button);
   }
   if (focused) world.querySelector('[data-node="' + focused + '"]')?.focus();
+  paintMood();
   const running = state.nodes.filter(n => n.status === 'started').length;
   $('count').textContent = state.projectId ? running + ' of ' + state.nodes.length + (state.nodes.length === 1 ? ' node running' : ' nodes running') : '';
   $('count').hidden = !state.projectId;
@@ -171,6 +172,36 @@ function add(template) {
     state.selected = made.node_id; await refreshNodes();
   }, template.name + ' added');
 }
+// ---------- Brother madness meter: a live reading from the server, shown on his computer.
+const MOOD_NOTE = {asleep:'Off, so nobody is shouting.', calm:'Everything works. Keep it that way.', annoyed:'Something is slow. He has noticed.', mad:'He is on his way to your room.', furious:'Shouting has started.', nuclear:'Total war. Fix it now.'};
+function paintMood() {
+  const mood = state.mood, world = $('world');
+  for (const old of world.querySelectorAll('.mood-badge,.mood-ring')) old.remove();
+  for (const el of world.querySelectorAll('.node')) el.className = el.className.replace(/ ?mood-\w+/g, '');
+  $('canvas').classList.toggle('war', mood.level === 'nuclear');
+  const el = mood.present && world.querySelector('[data-node="' + mood.nodeId + '"]');
+  if (!el) return;
+  el.classList.add('mood-' + mood.level);
+  el.setAttribute('aria-label', el.getAttribute('aria-label').replace(/, madness .*$/, '') + ', madness ' + mood.score + ' of 100, ' + mood.label);
+  const tile = el.querySelector('.tile');
+  if (mood.level === 'furious' || mood.level === 'nuclear') tile.append(h('span.mood-ring'), h('span.mood-ring.late'));
+  tile.append(h('span.mood-badge', {}, mood.level === 'asleep' ? 'zz' : String(mood.score)));
+}
+function moodCard() {
+  const mood = state.mood, bar = h('span.mood-fill'); bar.style.width = mood.score + '%';
+  return [h('div.mood-card.mood-' + mood.level, {role:'status'}, h('div.mood-top', {}, h('span', {}, 'Brother madness'), h('b', {}, mood.label + ' · ' + mood.score)),
+    h('div.mood-bar', {role:'meter', 'aria-valuemin':'0', 'aria-valuemax':'100', 'aria-valuenow':String(mood.score), 'aria-label':'Brother madness'}, bar),
+    h('div.mood-note', {}, MOOD_NOTE[mood.level]), ...mood.reasons.map(text => h('div.mood-reason', {}, text)))];
+}
+async function readMood() {
+  if (!state.lab.enabled || !state.projectId || document.hidden) return;
+  const before = state.mood.level + state.mood.score;
+  state.mood = await request('/lab/madness?project=' + state.projectId).catch(() => ({}));
+  if (before === state.mood.level + state.mood.score) return;
+  paintMood();
+  if (state.selected && state.selected === state.mood.nodeId) inspector();
+}
+setInterval(readMood, 2000);
 function buildLab() {
   run(async () => {
     const made = await request('/lab/home', 'POST', {projectId:state.projectId});
@@ -202,6 +233,7 @@ function merlinTools(n) {
   }, 'Key saved on the router. It can sign in over SSH now.')}, icon('key', 18), 'Allow this key');
   return [field('Firmware', 'Asuswrt-Merlin for the RT-BE88U, running as a lab machine', 'router'), field('Address in the lab', h('span.mono', {}, state.lab.router), 'globe'),
     state.lab.manager ? h('a.btn.small.tonal.hv', {href:state.lab.manager, target:'_blank', rel:'noopener'}, icon('router', 18), 'Open the router manager') : null,
+    state.lab.routerWeb ? h('a.btn.small.out.hv', {href:state.lab.routerWeb, target:'_blank', rel:'noopener'}, icon('globe', 18), "Open the firmware's own web page") : null,
     field('Allow an SSH key to sign in', key, 'key'), h('div.row', {}, allow),
     h('p.note', {style:'padding:0 8px;margin:0'}, 'Paste the public key the router manager shows, with the router running. Sign-in name: admin.')].filter(Boolean);
 }
@@ -221,6 +253,7 @@ function inspector() {
     field('Name', name), field('Type', TYPE[n.node_type] || n.node_type), field('Console', n.console ? n.console_type + ' on port ' + n.console : 'None', 'term'), field('Server', n.compute_id),
     real ? h('a.btn.small.tonal.hv', {href:'router.html'}, icon('router', 18), 'Open the router screen') : null,
     ...(isMerlin(n) && state.lab.enabled ? merlinTools(n) : []),
+    ...(state.mood.present && state.mood.nodeId === n.node_id ? moodCard() : []),
     h('div.row', {}, running ? act('Stop', 'stop', 'fill', 'stop') : act('Start', 'start', 'fill', 'play'), act('Suspend', 'suspend', 'out', 'pause'), act('Reload', 'reload', 'out', 'refresh')),
     h('div.row', {}, h('button.btn.small.danger.hv', {onclick: remove}, icon('trash', 18), 'Delete'))].filter(Boolean));
   const peer = port => { for (const link of state.links) { const ends = link.nodes, at = ends.findIndex(e => e.node_id === n.node_id && e.adapter_number === port.adapter_number && e.port_number === port.port_number); if (at >= 0) return node(ends[1 - at].node_id)?.name || 'another device'; } return ''; };

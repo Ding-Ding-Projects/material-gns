@@ -29,11 +29,20 @@ services:
     depends_on:
       - controller
   workspace:
+    ports:
+      # The firmware's own web page, passed through with the router's address.
+      - "127.0.0.1::8081"
+    networks:
+      default: {}
+      lab-lan:
+        # On the lab's home network, so the madness meter measures what Brother's computer gets.
+        ipv4_address: 198.18.50.12
     environment:
       GNS3_HOME_LAB: "1"
       LAB_LAN: 198.18.50.0/24
       LAB_ROUTER: 198.18.50.1
       LAB_MANAGER_URL: "${LAB_MANAGER_URL:-}"
+      LAB_ROUTER_WEB_URL: "${LAB_ROUTER_WEB_URL:-}"
   router-manager:
     image: ${ROUTER_APP_IMAGE:-ghcr.io/ding-ding-projects/material-asus-router:latest}
     restart: unless-stopped
