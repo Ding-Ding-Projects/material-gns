@@ -1,0 +1,82 @@
+#!/bin/sh
+# First program in the lab machine. It prepares what the router hardware would
+# have provided, then hands over to the firmware's own init.
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+mount -t proc proc /proc 2>/dev/null
+mount -t sysfs sysfs /sys 2>/dev/null
+mount -t devtmpfs devtmpfs /dev 2>/dev/null
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts 2>/dev/null
+
+modprobe virtio_net 2>/dev/null
+# The firmware turns off on-demand module loading, so load what its firewall,
+# bridge and traffic shaping rules can ask for before it starts.
+kernel=/lib/modules/$(uname -r)/kernel
+for module in bridge 8021q tun br_netfilter ts_bm ts_kmp ts_fsm   $(find "$kernel/net/netfilter" "$kernel/net/ipv4/netfilter" "$kernel/net/ipv6/netfilter" "$kernel/net/sched" -name '*.ko' 2>/dev/null | sed 's#.*/##; s#\.ko$##' | grep -v -E '^nft_|^nf_tables|^nf_flow'); do
+  modprobe "$module" 2>/dev/null
+done
+
+# Buttons and lights are GPIO pins on the router. Here every pin is a plain file
+# that reads 1, so no button looks held down.
+/bin/busybox mount -t tmpfs tmpfs /sys/class/gpio
+: > /sys/class/gpio/export; : > /sys/class/gpio/unexport
+pin=0
+while [ "$pin" -lt 160 ]; do
+  mkdir -p "/sys/class/gpio/gpio$pin"
+  echo 1 > "/sys/class/gpio/gpio$pin/value"
+  echo in > "/sys/class/gpio/gpio$pin/direction"
+  echo 0 > "/sys/class/gpio/gpio$pin/active_low"
+  pin=$((pin + 1))
+done
+
+mkdir -p /nvdata
+if [ ! -f /nvdata/productid ]; then
+  # A new machine: the identity the factory would have written.
+  serial=$(head -c 3 /dev/urandom | hexdump -e '3/1 "%02X:"' | cut -c1-8)
+  while IFS='=' read -r name value; do
+    [ -n "$name" ] && printf '%s' "$value" > "/nvdata/$name"
+  done <<EOF
+productid=RT-BE88U
+odmpid=RT-BE88U
+model=RT-BE88U
+territory_code=US/01
+et0macaddr=02:A5:00:$serial
+lan_hwaddr=02:A5:00:$serial
+EOF
+  # Lab choices from the kernel command line, for example lab.lan=198.18.50.1.
+  for word in $(head -n 1 /proc/cmdline); do
+    case "$word" in lab.lan=*) echo "${word#lab.lan=}" > /lab/pending-lan ;; esac
+  done
+fi
+
+if [ -f /lab/pending-lan ]; then
+  # The firmware must do its own first start untouched: that is when it lays out
+  # its ports. Once it has, apply the lab choices and restart once.
+  (
+    lan=$(head -n 1 /lab/pending-lan); net=${lan%.*}
+    waited=0
+    until [ -f /nvdata/wan0_ifname ] && [ "$waited" -ge 70 ]; do sleep 5; waited=$((waited + 5)); done
+    nvram set x_Setting=1; nvram set w_Setting=1
+    nvram set lan_ipaddr="$lan"; nvram set lan_ipaddr_rt="$lan"
+    nvram set dhcp_start="$net.100"; nvram set dhcp_end="$net.199"
+    nvram set sshd_enable=2; nvram set sshd_pass=0
+    nvram commit
+    rm -f /lab/pending-lan; sync
+    echo "lab-init: lab settings applied, restarting once" > /dev/ttyAMA0
+    reboot
+  ) &
+fi
+
+# The serial port is the device console in GNS3: give it a shell.
+(while :; do
+  echo; echo "RT-BE88U lab machine (Asuswrt-Merlin). Root shell."
+  /bin/sh -i </dev/ttyAMA0 >/dev/ttyAMA0 2>&1
+  sleep 1
+done) &
+
+if ! grep -q labdebug /proc/cmdline; then
+  # Keep the firmware's constant status lines out of that shell. They still reach the system log.
+  rm -f /dev/console && mknod /dev/console c 1 3
+  echo 1 > /proc/sys/kernel/printk
+fi
+exec /sbin/init

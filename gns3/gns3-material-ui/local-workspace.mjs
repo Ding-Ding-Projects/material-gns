@@ -4,6 +4,7 @@ import path from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {routerState, configureRouter, forgetHostKey, rememberNode, routerFacts, routerConsole} from './router.mjs';
+import {labState, ensureTemplates, buildHomeLab, authorizeKey} from './home-lab.mjs';
 
 const directory = fileURLToPath(new URL('./dist/',import.meta.url));
 const mime = {'.css':'text/css','.js':'text/javascript','.html':'text/html','.woff2':'font/woff2'};
@@ -41,6 +42,19 @@ async function router(req,res,resource,trusted) {
   } catch(error) { json(res,error.status||502,{message:error.message}); }
 }
 
+// Home lab routes: lab devices inside GNS3 only.
+async function lab(req,res,resource,trusted) {
+  const route = req.method+' '+resource;
+  try {
+    if (route === 'GET /lab/state') return json(res,200,labState());
+    if (req.method !== 'POST' || !trusted) return json(res,403,{message:'Not allowed.'});
+    const data = JSON.parse((await body(req)).toString('utf8') || '{}');
+    if (route === 'POST /lab/home') return json(res,200,await buildHomeLab(data.projectId));
+    if (route === 'POST /lab/key') return json(res,200,await authorizeKey(data.projectId,data.nodeId,data.key));
+    json(res,404,{message:'Unknown lab request.'});
+  } catch(error) { json(res,error.status||502,{message:error.message}); }
+}
+
 export async function startLocalWorkspace() {
   const hosted = process.env.GNS3_HOSTED === '1';
   const controller = new URL(hosted ? 'http://controller:3080' : 'http://127.0.0.1:3080');
@@ -52,6 +66,7 @@ export async function startLocalWorkspace() {
       const resource = new URL(req.url,'http://'+host).pathname;
       const trusted = req.headers.origin === 'http://'+host && req.headers['content-type'] === 'application/json';
       if (resource.startsWith('/router/')) return router(req,res,resource,trusted);
+      if (resource.startsWith('/lab/')) return lab(req,res,resource,trusted);
       if (resource.startsWith('/v2/')) {
         const allowed = req.method === 'GET' ? reads.test(resource)
           : !trusted ? false
@@ -91,6 +106,7 @@ export async function startLocalWorkspace() {
     upstream.on('error',close);socket.on('error',close);upstream.on('close',close);socket.on('close',close);
   });
   await new Promise((resolve,reject)=>server.once('error',reject).listen(hosted?8080:Number(process.env.GNS3_MATERIAL_PORT)||0,hosted?'0.0.0.0':'127.0.0.1',resolve));
+  ensureTemplates().catch(error=>console.error('Home lab templates: '+error.message));
   return {url:'http://127.0.0.1:'+server.address().port+'/',server};
 }
 

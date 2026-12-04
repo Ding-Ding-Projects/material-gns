@@ -1,10 +1,10 @@
 # Handoff: implement the GNS3 Material UI
 
-Audience: the next agent implementing this design. The design now covers 69 artboards on 10 canvas pages; the desktop entry point and SSH-hosted sample workspace now exist.
+Audience: the next agent implementing this design. The design now covers 71 artboards on 10 canvas pages; the desktop entry point and SSH-hosted sample workspace now exist.
 
 ## What exists
 - Design canvas (editable): https://claude.ai/artifact/TrSCAeYZyPQh1wS9qvRAhz
-- Design source in `design/`: 69 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p9` hold the screens).
+- Design source in `design/`: 71 Design Component files plus `canvas.json` (pages: Core app, Dialogs and wizards, Tools, Account and settings, Install and updates, Hosting, Play, Docs and web, Mobile). Read them as the visual spec. `design/generator/` regenerates them from Python helpers (`lib.py` holds shared tokens, icons and components; `p1` to `p9` hold the screens).
 - Upstream sources, shallow snapshots, in sibling folders of `gns3/` (see `../SOURCES.md` for commits). `gns3-server` is the backend this app talks to.
 
 ## Decisions already made
@@ -42,7 +42,11 @@ Verify exact shapes against `gns3-server/gns3server/handlers/api/controller/` an
 - The real Asus router screen (board `Merlin`, pages `router.html` and `router-page.js`, server module `router.mjs`) is built and checked against the stand-in router in `tests/fake-merlin.mjs`. The hosted build reached a real router over SSH and was refused, as designed, because the owner has not pasted the app's public key into the router yet; real readings are therefore still unseen. Adding the router to a project makes a cloud node; on the hosted build a virtual PC linked through a switch to that node pinged the real router. On Windows that step needs uBridge and Npcap and was refused on the test computer.
 - The workspace image installs one package (`ssh2`) and keeps the router connection in a volume. The controller image builds uBridge, VPCS and Dynamips from the snapshots in `gns3/` (the packaged VPCS is too old for GNS3 2.2) and gives the bridge helper, and only it, raw network rights. Both were built and run through `deploy-ssh` on a 64-bit ARM Linux host. In that form the lab reaches the home network through the container host's address translation; putting lab devices directly on the home network needs host networking and is not built.
 - Layers, notes, packet capture, canvas text and images, sound, accounts, dockview panels, TinyMCE, installer packaging and every other screen are still not built. The other rail entries open the offline sample boards.
-- The hosted design canvas has not been republished with the two new boards (`Merlin`, `MobileMerlin`); the files in `design/` are current.
+- The home lab (boards `HomeLab` and `MobileHomeLab`, server module `home-lab.mjs`, folder `merlin/`, `compose.home-lab.yaml`) is built and checked on a hosted 64-bit ARM build. The official Asuswrt-Merlin RT-BE88U firmware runs as a QEMU machine with the host's hypervisor: its own init, web server, DHCP and DNS server, firewall, NAT and SSH server. The Material Asus Router app, on the lab's home network, signed in to it with its own key and read it. A virtual PC named Brothers-computer got its address from the firmware and reached the internet through it.
+- How the lab machine is made, for whoever changes it: the firmware's root file system is unpacked from the release file; `nvram-shim.c` is linked in front of `libnvram.so` and `libwlcsm.so` (the originals stay, renamed, for everything else); `mount` turns `ubi:` mounts into folders; `lab-init` loads the firewall modules (the firmware turns on-demand loading off), gives it GPIO files that read "not pressed", and applies the lab settings only after the firmware's first start, followed by one restart. Seeding settings before the first start makes the firmware skip its port layout: WAN and LAN end up in one bridge.
+- Two facts about the lab networks: a lab device cannot reach the controller's own address through the controller's network card, so the internet-side address service runs in its own container; and the lab router's address must be reserved in the lab network, or Docker hands it to a container.
+- Not checked in the home lab: a settings change through the manager's own unlock steps, the firmware's web page (it has no password set), Wi-Fi. Only 64-bit ARM hosts with `/dev/kvm` are supported, one home lab per host.
+- The hosted design canvas has not been republished with the four new boards (`Merlin`, `MobileMerlin`, `HomeLab`, `MobileHomeLab`); the files in `design/` are current.
 - The design has not been visually reviewed by a person; some spacing and overflow fixes are likely. Fix in the generator and republish, or edit the canvas directly.
 
 ## Suggested first steps

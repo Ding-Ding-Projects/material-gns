@@ -5,6 +5,7 @@ GNS3 source snapshots plus a Material Design 3 front end for GNS3 in `gns3/gns3-
 - Do not edit the upstream snapshots under `gns3/` other than `gns3/gns3-material-ui/`.
 - Design boards come from `gns3/gns3-material-ui/design/generator/`. Change the generator, run `python build.py` there, and commit the regenerated boards. Draw a board before building a screen.
 - `npm run build` and `npm test` run in `gns3/gns3-material-ui/`. The root `build.bat` and `start.bat` wrap them.
+- `home-lab.mjs` and `merlin/` act on lab devices inside GNS3 only. The firmware they run is downloaded at build time: never commit a firmware file, an unpacked file system or a machine image.
 - The real-router link in `router.mjs` is read only. Never add a command that writes to a router, and keep the checks in `tests/router.test.mjs` passing.
 - Keep `README.md`, `HANDOFF.md`, `ROADMAP.md` and `CLOSEOUT_PROMPT.md` honest: unfinished or unverified work is named as such.
 

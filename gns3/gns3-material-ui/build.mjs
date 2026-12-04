@@ -20,7 +20,7 @@ export async function build() {
     await writeFile(path.join(output,name),html);
   }
   await writeFile(path.join(output,'routes.js'),'const routes = '+JSON.stringify(Object.entries(canvas.boards).map(([file,b])=>[file,b.title || file]))+';');
-  for (const file of ['runtime.js','shell.css','Dockerfile','app.css','shared.js','live.js','router-page.js','local-workspace.mjs','router.mjs','package.json','package-lock.json']) await copyFile(path.join(root,file),path.join(output,file));
+  for (const file of ['runtime.js','shell.css','Dockerfile','app.css','shared.js','live.js','router-page.js','local-workspace.mjs','router.mjs','home-lab.mjs','package.json','package-lock.json']) await copyFile(path.join(root,file),path.join(output,file));
   await copyFile(path.join(root,'..','..','site','fonts','Roboto.woff2'),path.join(output,'Roboto.woff2'));
   // The live screens take their navigation rail from the boards, pointed at the real pages.
   const live = {'Main.dc.html':'live.html','Merlin.dc.html':'router.html'};

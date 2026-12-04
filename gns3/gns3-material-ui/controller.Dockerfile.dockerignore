@@ -9,3 +9,6 @@
 !gns3-server/requirements.txt
 !gns3-server/gns3server/
 !gns3-server/gns3server/**
+!gns3-material-ui/
+!gns3-material-ui/merlin/
+!gns3-material-ui/merlin/**

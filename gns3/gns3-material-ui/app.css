@@ -63,6 +63,7 @@ button:disabled{opacity:.45;cursor:default}
 .field .two span:first-child{font-size:12px;color:var(--on2)}
 .field .two span:last-child,.field input{font-size:15px;overflow:hidden;text-overflow:ellipsis}
 .field input{border:0;outline:0;background:transparent;width:100%;min-width:0;padding:0}
+.field textarea{border:0;outline:0;background:transparent;width:100%;min-width:0;padding:0;resize:vertical;color:inherit;font:12px/1.5 'Roboto Mono',monospace;word-break:break-all}
 .stack{display:flex;flex-direction:column;gap:12px}
 .sect{font-size:12px;font-weight:500;letter-spacing:.9px;color:var(--on2);text-transform:uppercase}
 

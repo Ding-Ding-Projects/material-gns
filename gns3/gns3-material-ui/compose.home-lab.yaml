@@ -1,0 +1,67 @@
+# Adds the home lab to compose.yaml: the Asuswrt-Merlin lab machine, a hypervisor
+# for it, and the Material Asus Router app on the lab's home network.
+# Use both files together. Needs a 64-bit ARM host with /dev/kvm, and one home lab per host.
+services:
+  controller:
+    build:
+      target: home-lab
+    image: gns3-material-home-lab:local
+    devices:
+      - /dev/kvm
+    group_add:
+      - "${KVM_GID:-993}"
+    environment:
+      LAB_LAN: 198.18.50.0/24
+    networks:
+      default: {}
+      lab-lan:
+        # Docker would otherwise hand out the first address, which belongs to the lab router.
+        ipv4_address: 198.18.50.11
+  internet-side:
+    # Hands out addresses on the internet side, like a modem does for a router's WAN port.
+    image: gns3-material-home-lab:local
+    pull_policy: never
+    command: ["python", "/opt/controller/home-lab-start.py", "addresses"]
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    depends_on:
+      - controller
+  workspace:
+    environment:
+      GNS3_HOME_LAB: "1"
+      LAB_LAN: 198.18.50.0/24
+      LAB_ROUTER: 198.18.50.1
+      LAB_MANAGER_URL: "${LAB_MANAGER_URL:-}"
+  router-manager:
+    image: ${ROUTER_APP_IMAGE:-ghcr.io/ding-ding-projects/material-asus-router:latest}
+    restart: unless-stopped
+    environment:
+      ROUTER_SUGGESTED_HOST: 198.18.50.1
+      ROUTER_SUGGESTED_USER: admin
+    ports:
+      - "127.0.0.1::8790"
+    volumes:
+      - router-manager-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      default: {}
+      lab-lan:
+        ipv4_address: 198.18.50.10
+networks:
+  lab-lan:
+    # The lab's home network. It has no way out except through the lab router.
+    internal: true
+    ipam:
+      config:
+        - subnet: 198.18.50.0/24
+          gateway: 198.18.50.254
+volumes:
+  router-manager-data:

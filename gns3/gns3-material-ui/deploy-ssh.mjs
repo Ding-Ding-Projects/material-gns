@@ -15,7 +15,9 @@ async function availablePort() {
 async function deploy() {
   const prompt = createInterface({input:process.stdin,output:process.stdout});
   let target;
-  try { target = (process.argv[2] || await prompt.question('SSH config alias or user@host: ')).trim(); }
+  const homeLab = process.argv.includes('--home-lab');
+  const named = process.argv.slice(2).find(word=>!word.startsWith('--'));
+  try { target = (named || await prompt.question('SSH config alias or user@host: ')).trim(); }
   finally { prompt.close(); }
   if (!/^(?:[a-zA-Z0-9_][\w.-]*@)?[a-zA-Z0-9][\w.-]*$/.test(target)) throw Error('Enter a host alias or user@hostname.');
   const env = {...process.env,DOCKER_HOST:'ssh://'+target};
@@ -24,14 +26,26 @@ async function deploy() {
   await build();
   execFileSync('ssh',['-o','BatchMode=yes','-o','ConnectTimeout=10',target,'docker version'],{stdio:'inherit'});
   const name = 'gns3-material-'+randomUUID();
-  const compose = ['compose','--project-name',name,'--file','compose.yaml'];
+  const compose = ['compose','--project-name',name,'--file','compose.yaml',...(homeLab?['--file','compose.home-lab.yaml']:[])];
+  const local = await availablePort();
+  const managerLocal = homeLab ? await availablePort() : 0;
+  if (homeLab) {
+    // The lab router is a virtual machine: the server may use the host's hypervisor device.
+    env.KVM_GID = execFileSync('ssh',['-o','BatchMode=yes',target,'stat -c %g /dev/kvm'],{encoding:'utf8'}).trim();
+    env.LAB_MANAGER_URL = 'http://127.0.0.1:'+managerLocal+'/';
+  }
   console.log('Deployment name:',name);
-  execFileSync('docker',[...compose,'up','--build','--detach','--wait','--wait-timeout','150'],{cwd:root,env,stdio:'inherit'});
+  execFileSync('docker',[...compose,'up','--build','--detach','--wait','--wait-timeout','300'],{cwd:root,env,stdio:'inherit'});
   const binding = execFileSync('docker',[...compose,'port','workspace','8080'],{cwd:root,env,encoding:'utf8'}).trim();
   const remotePort = /^127\.0\.0\.1:(\d+)$/.exec(binding)?.[1];
   if (!remotePort) throw Error('Unexpected published port for '+name);
-  const local = await availablePort();
   const forward = ['-N','-o','BatchMode=yes','-o','ExitOnForwardFailure=yes','-L',`127.0.0.1:${local}:127.0.0.1:${remotePort}`,target];
+  if (homeLab) {
+    const managerPort = /^127\.0\.0\.1:(\d+)$/.exec(execFileSync('docker',[...compose,'port','router-manager','8790'],{cwd:root,env,encoding:'utf8'}).trim())?.[1];
+    if (!managerPort) throw Error('Unexpected published port for the router manager of '+name);
+    forward.splice(-1,0,'-L',`127.0.0.1:${managerLocal}:127.0.0.1:${managerPort}`);
+    console.log('Router manager for the lab: '+env.LAB_MANAGER_URL);
+  }
   console.log('Hosted instance:',name,'\nReconnect with: ssh '+forward.join(' '));
   const tunnel = spawn('ssh',forward,{stdio:'inherit'});
   const url = 'http://127.0.0.1:'+local+'/';

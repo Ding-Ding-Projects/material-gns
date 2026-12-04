@@ -2,7 +2,7 @@
 
 Ticks are honest: only finished work is checked. The design has not been reviewed visually by a person yet; expect polish fixes.
 
-## Design (69 artboards on 10 canvas pages)
+## Design (71 artboards on 10 canvas pages)
 - [x] Core app: workspace, projects, library, node properties, console and capture, snapshots and servers, real Asus router
 - [x] Dialogs and wizards: preferences, appliance wizard steps 3 and 4, symbol picker, project export, idle-PC finder, link filters, new template, diagnostics, start capture
 - [x] Tools: regex builder (create, test, debug, use, library, GREP, history), animation editor
@@ -46,4 +46,19 @@ Ticks are honest: only finished work is checked. The design has not been reviewe
 - [x] Add the router to a project as a cloud node: on the hosted Linux build a virtual PC pinged the real router through it
 - [ ] Put lab devices directly on the home network (host networking for the hosted controller)
 - [x] Build and run both container images through `deploy-ssh` (controller with uBridge, VPCS and Dynamips built from source)
-- [ ] Republish the hosted design canvas with the two new boards
+- [ ] Republish the hosted design canvas with the four new boards
+
+## Home lab (Asuswrt-Merlin firmware as a lab router)
+- [x] Design boards: Home lab, desktop and phone
+- [x] Lab machine built from the official RT-BE88U firmware, downloaded and hash-checked at build time, never stored in the repository
+- [x] The firmware's own init, web server, DHCP and DNS server, firewall, NAT and SSH server run in a QEMU machine with the host's hypervisor
+- [x] One-step lab in a project: Internet, Merlin-router, Home-switch, Brothers-computer, Router-manager and their links
+- [x] Brother's computer gets its address from the firmware and reaches the internet through it (checked on the hosted build)
+- [x] Material Asus Router on the lab's home network signs in with its own key and reads the lab router (checked on the hosted build)
+- [x] Save one SSH public key on the lab router from the workspace; anything that is not a public key is refused
+- [x] Checks for the lab builder and the key route against a stand-in server, including the key check failing when the rule is broken on purpose
+- [ ] A settings change made through the manager's own unlock steps
+- [ ] The firmware's own web page (no password is set; reachable only inside the lab network)
+- [ ] Wi-Fi, switch chip, lights and USB: the lab machine has none of them
+- [ ] Hosts that are not 64-bit ARM, and more than one home lab on a host
+- [ ] Open the lab router from the Windows desktop app (the home lab is part of the hosted build only)

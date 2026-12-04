@@ -46,6 +46,36 @@ The router captures above were taken against the stand-in test router in `gns3/g
 
 Adding the router to a project needs a GNS3 server that can bridge to a real network (uBridge, and Npcap on Windows). Without them the app shows the server's refusal. On the hosted Linux build this was checked end to end: a virtual PC linked through a lab switch to the router node pinged the real router.
 
+## Home lab: the Merlin firmware as a lab router
+
+The hosted build can run the official Asuswrt-Merlin firmware for the RT-BE88U as a device inside a GNS3 project, with the Material Asus Router app managing it and a "Brother's computer" behind it. This part never touches a real router.
+
+![The home lab running in the workspace, with the Merlin router selected](evidence/home-lab/merlin-router-in-workspace.jpg)
+
+Host it with `deploy-ssh.bat user@host --home-lab`. The host must be 64-bit ARM Linux with Docker and `/dev/kvm` (it was built and checked on a Raspberry Pi 5), and one host holds one home lab. The deployer prints two addresses, both reached through its SSH tunnel: the workspace and the router manager.
+
+1. Open or create a project and choose **Home lab** in Devices. It adds Internet, Merlin-router, Home-switch, Brothers-computer and Router-manager, and links them.
+2. Press **Start all**. The router needs about four minutes the first time (the firmware's own first start, then one restart with the lab settings) and about two minutes after that. Brother's computer keeps asking for an address until the router answers.
+3. Open the router manager, create its owner account, choose "This app's SSH key" and create a key.
+4. In the workspace select Merlin-router, paste that public key under "Allow an SSH key to sign in" and press **Allow this key**. Back in the manager press Connect, compare the host key and approve it.
+
+| Brother's computer reaches the internet through the router | The manager connected to the lab router |
+| --- | --- |
+| ![Console of Brother's computer with ping replies](evidence/home-lab/brothers-computer-reaches-internet.jpg) | ![Material Asus Router showing RT-BE88U, Merlin](evidence/home-lab/router-manager-connected.jpg) |
+
+What runs is the firmware's own software, unchanged: its init, web server, DHCP and DNS server, firewall and NAT rules, SSH server and settings tool. The firmware is downloaded from the Asuswrt-Merlin project's release files when the lab image is built and checked against its SHA-256. It is not stored in this repository.
+
+What differs from the hardware, plainly:
+
+- **Kernel and hardware.** The router's own kernel and its Broadcom drivers only run on the router. The lab machine uses a stock Debian kernel in a QEMU machine with the host's hypervisor. There are no Wi-Fi radios, no switch chip, no lights, no USB and no hardware acceleration, and the firmware's log says so about the ports it cannot find.
+- **Settings and flash.** The router keeps settings in a Broadcom kernel driver and in flash volumes. Here `merlin/nvram-shim.c` answers the same calls from files, and the flash volumes are ordinary folders. Settings and JFFS survive restarts of the device.
+- **Lab choices.** After the firmware's first start the lab sets the router address to 198.18.50.1, the address pool to .100 through .199, SSH to home network only with keys only, and marks the setup wizard as done. The firmware's own web page gets no password from this: it is reachable only inside the lab network, and it has not been walked through.
+- **Ports.** Adapter 0 is LAN 1, adapter 1 is WAN, adapters 2 and 3 are LAN 2 and LAN 3, which is how this model orders them.
+
+Checked on the hosted build: the firmware starts and stays up; its WAN port gets an address from the lab's internet side; Brother's computer gets its address from the firmware's DHCP server, pings the router and reaches the internet through the firmware's NAT; the router manager signs in with its own key after the host key was compared with the router's own, and shows the model, the firmware version, the internet link, memory and the devices, including Brother's computer.
+
+Not checked: a settings change made through the manager's own unlock steps (the manager starts read-only by design), the firmware's own web page, and anything to do with Wi-Fi. Hosts that are not 64-bit ARM are not supported.
+
 ## Host it over SSH
 
 Double-click `deploy-ssh.bat` to host the same interface on a Linux Docker engine. Enter a configured SSH alias or `user@hostname`. The workstation needs Node.js, the Docker CLI and OpenSSH. The SSH identity must already be trusted by both ends and able to run Docker on the target without an interactive password prompt. The local Docker daemon is unnecessary.

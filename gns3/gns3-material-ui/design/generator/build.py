@@ -1,6 +1,6 @@
 import json, os, re
-import p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11
-P = {**p1.P, **p2.P, **p3.P, **p4.P, **p5.P, **p6.P, **p7.P, **p8.P, **p9.P, **p10.P, **p11.P}
+import p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12
+P = {**p1.P, **p2.P, **p3.P, **p4.P, **p5.P, **p6.P, **p7.P, **p8.P, **p9.P, **p10.P, **p11.P, **p12.P}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 if not os.path.isdir(os.path.join(out, 'generator')) and os.path.isdir('/home/claude/design/project'): out = '/home/claude/design/project'
 for f in os.listdir(out):
@@ -8,7 +8,7 @@ for f in os.listdir(out):
 for k, v in P.items(): open(f'{out}/{k}.dc.html', 'w', encoding='utf-8').write(v)
 mobile = [k for k in P if k.startswith('Mobile')]
 groups = [
- ('core', 'Core app', ['Main','Projects','Library','NodeProps','Console','Infra','Merlin'], 'Workspace, projects, library, node dialog, console and capture, snapshots and servers, real Asus Merlin router', 'Docked panels follow dockview: drag the grip to move a tab group; the dashed drop panel marks a target. Theme tweaks (accent, dark or light) work on every screen.', 'teal'),
+ ('core', 'Core app', ['Main','Projects','Library','NodeProps','Console','Infra','Merlin','HomeLab'], 'Workspace, projects, library, node dialog, console and capture, snapshots and servers, real Asus Merlin router, home lab with the Merlin firmware', 'Docked panels follow dockview: drag the grip to move a tab group; the dashed drop panel marks a target. Theme tweaks (accent, dark or light) work on every screen.', 'teal'),
  ('dialogs', 'Dialogs and wizards', ['Prefs','ApplWiz3','ApplWiz4','Symbols','Export','IdlePC','Filters','NewTemplate','Doctor','Capture'], 'Preferences, appliance wizard, symbols, export, idle-PC, filters, templates, diagnostics, capture', 'Every dialog uses the same card, tab and action layout so the implementation can share one dialog component.', 'blue'),
  ('tools', 'Tools', ['Regex','Animation'], 'Regex builder and animation editor', 'A regex builder button sits beside every search field and opens this screen. The animation editor drives every transition and takeover.', 'purple'),
  ('setup', 'Account and settings', ['Welcome','Setup','SetupServer','Settings','Login','LoginTailscale'], 'First account becomes owner, first-run setup, settings, hosted login', 'Sound effects are off by default with a switch in the top bar and in Settings. The vocabulary JSON drop lives in first-run setup.', 'orange'),

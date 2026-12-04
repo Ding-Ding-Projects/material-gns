@@ -1,0 +1,12 @@
+#!/bin/sh
+# The router keeps factory data and settings in flash volumes ("ubi:name").
+# A lab machine has none, so those mounts go to ordinary folders instead.
+for word in "$@"; do
+  case "$word" in ubi:*|mtd:*) volume=${word#*:} ;; esac
+  target=$word
+done
+if [ -n "$volume" ]; then
+  mkdir -p "/lab/volumes/$volume"
+  exec /bin/busybox mount -o bind "/lab/volumes/$volume" "$target"
+fi
+exec /bin/busybox mount "$@"

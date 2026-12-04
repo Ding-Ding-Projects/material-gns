@@ -1,13 +1,15 @@
 // Live workspace: every value on this screen comes from the GNS3 controller.
 const state = {version:'', projects:[], projectId:new URLSearchParams(location.search).get('project') || localStorage.getItem('project') || '', nodes:[], links:[], templates:[],
-  selected:'', pickedLink:'', tool:'select', linkFrom:'', offset:{x:0,y:0}, kind:'all', router:{nodes:{}}, online:false, busy:false, dragging:false};
+  selected:'', pickedLink:'', tool:'select', linkFrom:'', offset:{x:0,y:0}, kind:'all', router:{nodes:{}}, lab:{}, online:false, busy:false, dragging:false};
 const KIND = {vpcs:'pc', cloud:'cloud', nat:'cloud', ethernet_switch:'switch', ethernet_hub:'switch', frame_relay_switch:'switch', atm_switch:'switch', dynamips:'router', iou:'router', qemu:'pc', docker:'pc', virtualbox:'pc', vmware:'pc'};
 const TYPE = {vpcs:'Virtual PC', cloud:'Cloud', nat:'NAT', ethernet_switch:'Ethernet switch', ethernet_hub:'Ethernet hub', frame_relay_switch:'Frame Relay switch', atm_switch:'ATM switch', dynamips:'Dynamips router', iou:'IOU device', qemu:'QEMU machine', docker:'Docker container', virtualbox:'VirtualBox machine', vmware:'VMware machine'};
 const STATUS = {started:['Running','var(--ok)'], suspended:['Suspended','var(--warn)'], stopped:['Stopped','var(--dot)']};
 const base = () => '/v2/projects/' + state.projectId;
 const node = id => state.nodes.find(n => n.node_id === id);
 const isRouter = n => state.router.nodes?.[state.projectId] === n.node_id;
-const kindOf = n => isRouter(n) ? 'real' : KIND[n.node_type] || 'pc';
+// A lab machine that runs the Asuswrt-Merlin firmware.
+const isMerlin = n => n.node_type === 'qemu' && n.properties?.kernel_image === 'merlin-vmlinuz';
+const kindOf = n => isRouter(n) ? 'real' : isMerlin(n) ? 'router' : KIND[n.node_type] || 'pc';
 const iconOf = n => ({real:'router', cloud:n.node_type === 'nat' ? 'globe' : 'cloud'})[kindOf(n)] || kindOf(n);
 
 async function run(action, done) {
@@ -152,12 +154,15 @@ function library() {
   const term = $('search').value.trim().toLocaleLowerCase();
   const shown = state.templates.filter(t => (state.kind === 'all' || t.category === state.kind) && t.name.toLocaleLowerCase().includes(term));
   const row = (t, i) => { const item = h('button.item.hv', {disabled: !state.projectId, title: state.projectId ? 'Add ' + t.name + ' to the project' : 'Open a project first', onclick: () => add(t)},
-    h('span.tile', {}, icon(t.template_type === 'nat' ? 'globe' : KIND[t.template_type] || 'pc', 22)), h('span.two', {}, h('b', {}, t.name), h('small', {}, TYPE[t.template_type] || t.template_type)));
+    h('span.tile', {}, icon(t.template_type === 'nat' ? 'globe' : t.kernel_image === 'merlin-vmlinuz' ? 'router' : KIND[t.template_type] || 'pc', 22)), h('span.two', {}, h('b', {}, t.name), h('small', {}, TYPE[t.template_type] || t.template_type)));
     item.style.animationDelay = (i * .05) + 's'; return item; };
   const real = h('button.item.real.hv', {onclick: addRouter, title: 'A real Asus router on your network, read only'}, h('span.tile', {}, icon('router', 22)),
     h('span.two', {}, h('b', {}, 'Asus Merlin router'), h('small', {}, state.router.configured ? 'Real router at ' + state.router.host : 'Real router, not set up yet')));
   const showReal = (state.kind === 'all' || state.kind === 'router') && 'asus merlin router'.includes(term);
-  $('devices').replaceChildren(...(showReal ? [real] : []), ...shown.map(row), ...(!shown.length && !showReal ? [h('p.note', {}, 'No device matches.')] : []));
+  const home = h('button.item.real.hv', {disabled: !state.projectId, onclick: buildLab, title: state.projectId ? 'Build the whole home lab in this project' : 'Open a project first'}, h('span.tile', {}, icon('layers', 22)),
+    h('span.two', {}, h('b', {}, 'Home lab'), h('small', {}, "Merlin router, switch, Brother's computer")));
+  const showHome = state.lab.enabled && state.kind === 'all' && 'home lab'.includes(term);
+  $('devices').replaceChildren(...(showHome ? [home] : []), ...(showReal ? [real] : []), ...shown.map(row), ...(!shown.length && !showReal ? [h('p.note', {}, 'No device matches.')] : []));
   $('templates').replaceChildren(...state.templates.map(t => h('div.item', {style:'cursor:default'}, h('span.tile', {}, icon('layers', 20)), h('span.two', {}, h('b', {}, t.name), h('small', {}, (t.builtin ? 'Built in' : 'Custom') + ', ' + t.category)))));
 }
 function add(template) {
@@ -165,6 +170,12 @@ function add(template) {
     const made = await request(base() + '/templates/' + template.template_id, 'POST', {...spot(), compute_id: template.compute_id || 'local'});
     state.selected = made.node_id; await refreshNodes();
   }, template.name + ' added');
+}
+function buildLab() {
+  run(async () => {
+    const made = await request('/lab/home', 'POST', {projectId:state.projectId});
+    state.selected = made.router; await refreshNodes();
+  }, 'Home lab built. Press Start all; the router needs about two minutes.');
 }
 function addRouter() {
   if (!state.router.configured) { location.assign('router.html'); return; }
@@ -183,6 +194,17 @@ function addRouter() {
 
 // ---------- Inspector
 function field(label, value, name) { return h('label.field', {}, name ? icon(name, 20) : null, h('span.two', {}, h('span', {}, label), value instanceof Node ? value : h('span', {}, value))); }
+// What only a lab Merlin router has: its lab address, the manager app and key sign-in.
+function merlinTools(n) {
+  const key = h('textarea', {rows:3, placeholder:'ssh-ed25519 AAAA...', 'aria-label':'SSH public key', spellcheck:'false'});
+  const allow = h('button.btn.small.tonal.hv', {onclick: () => run(async () => {
+    await request('/lab/key', 'POST', {projectId:state.projectId, nodeId:n.node_id, key:key.value}); key.value = '';
+  }, 'Key saved on the router. It can sign in over SSH now.')}, icon('key', 18), 'Allow this key');
+  return [field('Firmware', 'Asuswrt-Merlin for the RT-BE88U, running as a lab machine', 'router'), field('Address in the lab', h('span.mono', {}, state.lab.router), 'globe'),
+    state.lab.manager ? h('a.btn.small.tonal.hv', {href:state.lab.manager, target:'_blank', rel:'noopener'}, icon('router', 18), 'Open the router manager') : null,
+    field('Allow an SSH key to sign in', key, 'key'), h('div.row', {}, allow),
+    h('p.note', {style:'padding:0 8px;margin:0'}, 'Paste the public key the router manager shows, with the router running. Sign-in name: admin.')].filter(Boolean);
+}
 function inspector() {
   const n = node(state.selected), box = $('properties'), ports = $('ports');
   if (!n) {
@@ -198,6 +220,7 @@ function inspector() {
     h('div.head', {}, h('span.tile' + (real ? '.real' : ''), {}, icon(iconOf(n), 28)), h('span.two', {}, h('b', {}, n.name), h('small', {}, (real ? 'Asus router on your network' : TYPE[n.node_type] || n.node_type) + ', ' + label.toLowerCase()))),
     field('Name', name), field('Type', TYPE[n.node_type] || n.node_type), field('Console', n.console ? n.console_type + ' on port ' + n.console : 'None', 'term'), field('Server', n.compute_id),
     real ? h('a.btn.small.tonal.hv', {href:'router.html'}, icon('router', 18), 'Open the router screen') : null,
+    ...(isMerlin(n) && state.lab.enabled ? merlinTools(n) : []),
     h('div.row', {}, running ? act('Stop', 'stop', 'fill', 'stop') : act('Start', 'start', 'fill', 'play'), act('Suspend', 'suspend', 'out', 'pause'), act('Reload', 'reload', 'out', 'refresh')),
     h('div.row', {}, h('button.btn.small.danger.hv', {onclick: remove}, icon('trash', 18), 'Delete'))].filter(Boolean));
   const peer = port => { for (const link of state.links) { const ends = link.nodes, at = ends.findIndex(e => e.node_id === n.node_id && e.adapter_number === port.adapter_number && e.port_number === port.port_number); if (at >= 0) return node(ends[1 - at].node_id)?.name || 'another device'; } return ''; };
@@ -266,7 +289,7 @@ async function openProject(id) {
 async function load() {
   try {
     state.version = (await request('/v2/version')).version;
-    [state.projects, state.templates, state.router] = await Promise.all([request('/v2/projects'), request('/v2/templates'), request('/router/state')]);
+    [state.projects, state.templates, state.router, state.lab] = await Promise.all([request('/v2/projects'), request('/v2/templates'), request('/router/state'), request('/lab/state').catch(() => ({}))]);
     state.online = true;
     if (!state.projects.some(p => p.project_id === state.projectId)) state.projectId = '';
     if (state.projectId) await openProject(state.projectId); else await refreshNodes();
